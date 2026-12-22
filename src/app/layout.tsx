@@ -45,11 +45,11 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Klinik Psikolog Rabia Bakıcı | Çocuk ve Ergen Psikolojisi",
+    default: "Klinik Psikolog Rabia Bakıcı | Çocuk ve Ergen Psikoloğu",
     template: `%s | ${SITE_NAME}`,
   },
   description:
-    "Başakşehir'de çocuk ve ergen psikolojisi, oyun terapisi, kaygı, davranış sorunları ve ebeveyn danışmanlığı hakkında bilgi alın.",
+    "Başakşehir ve Eyüpsultan’da 2–14 yaş arası çocuk ve ergenler için psikolojik destek, oyun terapisi ve ebeveyn danışmanlığı. Görüşme saatleri ve randevu.",
   authors: [{ name: "Rabia Bakıcı", url: `${SITE_URL}/hakkimda` }],
   creator: "Rabia Bakıcı",
   publisher: "Rabia Bakıcı",
@@ -57,12 +57,10 @@ export const metadata: Metadata = {
     icon: [
       { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
       { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
-    ],
-    apple: [{ url: "/apple-touch-icon.png" }],
-    other: [
       { url: "/android-chrome-192x192.png", sizes: "192x192", type: "image/png" },
       { url: "/android-chrome-512x512.png", sizes: "512x512", type: "image/png" },
     ],
+    apple: [{ url: "/apple-touch-icon.png" }],
   },
   manifest: "/site.webmanifest",
   category: "health",

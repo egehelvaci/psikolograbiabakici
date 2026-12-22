@@ -7,13 +7,13 @@
  */
 export const SITE_URL = "https://psikolograbiabakici.com";
 export const SITE_NAME = "Klinik Psikolog Rabia Bakıcı";
-export const SITE_TAGLINE = "Çocuk ve ergen psikolojisi · İstanbul Başakşehir";
+export const SITE_TAGLINE = "Çocuk ve ergen psikolojisi · Başakşehir ve Eyüpsultan, İstanbul";
 export const PHONE = "+905452855283";
 export const PHONE_DISPLAY = "+90 (545) 285 52 83";
 export const EMAIL = "psikolograbiabakici@gmail.com";
 export const WHATSAPP_URL = `https://wa.me/${PHONE.replace("+", "")}`;
 export const INSTAGRAM_URL =
-  "https://www.instagram.com/psikolograbiabakici?igsh=MWZhZ253NDc3cjhnaQ==";
+  "https://www.instagram.com/psikolograbiabakici/";
 export const LINKEDIN_URL =
   "https://www.linkedin.com/in/rabia-bak%C4%B1c%C4%B1-897664276";
 
@@ -22,15 +22,11 @@ export const LINKEDIN_URL =
  * sokak adresi siteye konulmaz; kesin adres randevu onayında paylaşılır.
  */
 export const ADDRESS = {
-  locality: "Başakşehir",
   region: "İstanbul",
-  postalCode: "34480",
   country: "TR",
   countryName: "Türkiye",
   /** Görünür metinlerde ve yapısal veride aynı biçimde kullanılır. */
   display: "Başakşehir · Eyüpsultan, İstanbul",
-  /** Yaklaşık ilçe merkezi — harita çerçevesi için, kesin konum değildir. */
-  geo: { latitude: "41.0860", longitude: "28.8026" },
 } as const;
 
 export const MAPS_SEARCH_URL =

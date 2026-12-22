@@ -10,9 +10,9 @@ import { breadcrumbSchema, buildMetadata, graph, webPageSchema } from "@/lib/seo
 import { AUTHOR, LAST_REVIEWED, OPENING_HOURS_DISPLAY, PRACTICE_AGE_RANGE } from "@/lib/site";
 
 const PATH = "/hakkimda";
-const TITLE = "Hakkımda | Klinik Psikolog Rabia Bakıcı, Başakşehir";
+const TITLE = "Klinik Psikolog Rabia Bakıcı | Eğitimim ve Deneyimim";
 const DESCRIPTION =
-  "Klinik Psikolog Rabia Bakıcı'nın eğitim geçmişi, çalışma yaklaşımı, çalıştığı yaş grupları ve etik ilkeleri. Başakşehir'de çocuk ve ergen psikolojisi.";
+  "Klinik Psikolog Rabia Bakıcı'nın eğitim geçmişi, çalışma yaklaşımı, çalıştığı yaş grupları ve etik ilkeleri. Başakşehir ve Eyüpsultan’da görüşmeler.";
 
 export const metadata: Metadata = buildMetadata({
   title: TITLE,

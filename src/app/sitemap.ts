@@ -15,12 +15,14 @@ import { LAST_REVIEWED } from "@/lib/site";
  */
 export default function sitemap(): MetadataRoute.Sitemap {
   const reviewed = new Date(LAST_REVIEWED);
+  // Sayfa içeriği ve bağlantı güncellemesi, klinik inceleme tarihinden bağımsızdır.
+  const updated = new Date("2026-12-22");
 
   const staticPages: MetadataRoute.Sitemap = [
-    { url: canonicalUrl("/"), lastModified: reviewed, changeFrequency: "monthly", priority: 1 },
-    { url: canonicalUrl("/hizmetler"), lastModified: reviewed, changeFrequency: "monthly", priority: 0.9 },
-    { url: canonicalUrl("/hakkimda"), lastModified: reviewed, changeFrequency: "yearly", priority: 0.8 },
-    { url: canonicalUrl("/iletisim"), lastModified: reviewed, changeFrequency: "yearly", priority: 0.8 },
+    { url: canonicalUrl("/"), lastModified: updated, changeFrequency: "monthly", priority: 1 },
+    { url: canonicalUrl("/hizmetler"), lastModified: updated, changeFrequency: "monthly", priority: 0.9 },
+    { url: canonicalUrl("/hakkimda"), lastModified: updated, changeFrequency: "yearly", priority: 0.8 },
+    { url: canonicalUrl("/iletisim"), lastModified: updated, changeFrequency: "yearly", priority: 0.8 },
     { url: canonicalUrl("/sorunlar"), lastModified: reviewed, changeFrequency: "monthly", priority: 0.8 },
     { url: canonicalUrl("/kaynaklar"), lastModified: reviewed, changeFrequency: "monthly", priority: 0.6 },
     {
@@ -39,7 +41,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const servicePages: MetadataRoute.Sitemap = SERVICES.map((service) => ({
     url: canonicalUrl(`/hizmetler/${service.slug}`),
-    lastModified: new Date(service.reviewed),
+    lastModified: new Date(Math.max(updated.getTime(), Date.parse(service.reviewed))),
     changeFrequency: "monthly",
     priority: 0.9,
   }));

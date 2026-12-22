@@ -189,7 +189,7 @@ async function auditFile(file) {
 
   /* İstenmeyen noindex */
   if (/<meta name="robots" content="[^"]*noindex/.test(html)) {
-    warn(route, "noindex işaretli");
+    fail(route, "noindex işaretli");
   }
 
   rows.push({
@@ -223,6 +223,11 @@ for (const file of files.sort()) {
 }
 
 /* Site haritası ile indekslenebilir sayfa kümesi birebir örtüşmeli. */
+const robots = await readFile(join(APP_DIR, "robots.txt.body"), "utf8").catch(() => "");
+if (!robots.includes(`Sitemap: ${SITE_URL}/sitemap.xml`) || !/^Allow: \/\s*$/im.test(robots) || /^Disallow: \/\s*$/im.test(robots)) {
+  errors.push("Üretim robots.txt tarama iznini veya site haritasını doğrulayamadı");
+}
+
 const sitemapPath = join(APP_DIR, "sitemap.xml.body");
 const sitemapXml = await readFile(sitemapPath, "utf8").catch(() => null);
 if (!sitemapXml) {
@@ -235,6 +240,9 @@ if (!sitemapXml) {
     }),
   );
 
+  if (sitemapRoutes.size !== [...sitemapXml.matchAll(/<loc>/g)].length) {
+    errors.push("Site haritasında yinelenen adres var");
+  }
   for (const route of sitemapRoutes) {
     if (!auditedRoutes.has(route)) {
       errors.push(`sitemap: ${route} için üretilmiş sayfa yok`);
@@ -266,7 +274,7 @@ for (const [target, sources] of inboundLinks) {
   );
 }
 
-console.log(`Denetlenen sayfa: ${files.length}`);
+console.log(`Denetlenen sayfa: ${auditedRoutes.size}`);
 
 if (verbose) {
   console.log("");

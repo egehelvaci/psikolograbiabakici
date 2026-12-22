@@ -12,9 +12,9 @@ import { breadcrumbSchema, buildMetadata, canonicalUrl, graph, webPageSchema } f
 import { LAST_REVIEWED } from "@/lib/site";
 
 const PATH = "/hizmetler";
-const TITLE = "Hizmetler | Klinik Psikolog Rabia Bakıcı";
+const TITLE = "Çocuk ve Ergenlere Psikolojik Destek | Rabia Bakıcı";
 const DESCRIPTION =
-  "Başakşehir'de çocuk ve ergen psikolojisi hizmetleri: oyun terapisi, kaygı desteği, davranış problemleri, psikolojik değerlendirme ve ebeveyn danışmanlığı.";
+  "Başakşehir ve Eyüpsultan’da oyun terapisi, psikolojik değerlendirme ve ebeveyn danışmanlığı. Çocuğunuzun ihtiyacına göre görüşme süreçlerini inceleyin.";
 
 export const metadata: Metadata = buildMetadata({
   title: TITLE,
@@ -61,7 +61,7 @@ export default function ServicesHubPage() {
 
       <PageIntro
         breadcrumbs={BREADCRUMBS}
-        eyebrow="İstanbul Başakşehir"
+        eyebrow="Başakşehir ve Eyüpsultan"
         title="Çocuk ve Ergen Psikolojisi Hizmetleri"
         answer="Her hizmet, çocuğun yaşına ve zorlandığı alana göre farklı bir çerçevede yürütülür. Hangisinin uygun olduğundan emin değilseniz, önce yalnızca ebeveyn görüşmesi planlayarak birlikte karar verebiliriz."
       />

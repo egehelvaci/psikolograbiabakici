@@ -63,7 +63,7 @@ export default function ContactPage() {
 
       <PageIntro
         breadcrumbs={BREADCRUMBS}
-        eyebrow="İstanbul Başakşehir"
+        eyebrow="Başakşehir ve Eyüpsultan"
         title="İletişim ve Konum"
         answer="Randevu talebinizi WhatsApp üzerinden ya da telefonla iletebilirsiniz. Mesajınıza çocuğunuzun yaşını ve kısaca başvuru nedeninizi eklemeniz, uygun bir görüşme planlamayı kolaylaştırır."
       />
@@ -77,8 +77,7 @@ export default function ContactPage() {
                 <dt>Konum</dt>
                 <dd>
                   <address className="not-italic">
-                    {ADDRESS.locality}, {ADDRESS.region} ({ADDRESS.postalCode}),{" "}
-                    {ADDRESS.countryName}
+                    {ADDRESS.display}, {ADDRESS.countryName}
                   </address>
                 </dd>
               </div>

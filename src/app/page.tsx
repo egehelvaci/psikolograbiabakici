@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
+import RelatedLinks from "@/components/RelatedLinks";
+import { ARTICLES } from "@/content/articles";
 import HomeHero from "@/components/HomeHero";
 import FaqList from "@/components/FaqList";
 import JsonLd from "@/components/JsonLd";
@@ -26,16 +28,16 @@ import {
   whatsappLink,
 } from "@/lib/site";
 
-const TITLE = "Klinik Psikolog Rabia Bakıcı | Çocuk ve Ergen Psikolojisi";
+const TITLE = "Klinik Psikolog Rabia Bakıcı | Çocuk ve Ergen Psikoloğu";
 const DESCRIPTION =
-  "Başakşehir'de çocuk ve ergen psikolojisi, oyun terapisi, kaygı, davranış sorunları ve ebeveyn danışmanlığı hakkında bilgi alın.";
+  "Başakşehir ve Eyüpsultan’da 2–14 yaş arası çocuk ve ergenler için psikolojik destek, oyun terapisi ve ebeveyn danışmanlığı. Görüşme saatleri ve randevu.";
 
 export const metadata: Metadata = buildMetadata({
   title: TITLE,
   description: DESCRIPTION,
   path: "/",
   ogImageAlt:
-    "Klinik Psikolog Rabia Bakıcı — İstanbul Başakşehir, çocuk ve ergen psikolojisi",
+    "Klinik Psikolog Rabia Bakıcı — Başakşehir ve Eyüpsultan, çocuk ve ergen psikolojisi",
 });
 
 const PROCESS = [
@@ -180,6 +182,15 @@ export default function Home() {
           </Reveal>
         </div>
       </section>
+
+      <div className="container mx-auto px-5 lg:px-8">
+        <RelatedLinks
+          title="İlk görüşme öncesinde ebeveynler için"
+          links={ARTICLES.filter(({ slug }) =>
+            ["oyun-terapisi-kac-yas", "ilk-gorusmede-ne-olur", "psikolog-psikiyatrist-pedagog-farki"].includes(slug)
+          ).map(({ slug, h1 }) => ({ href: `/kaynaklar/makaleler/${slug}`, title: h1 }))}
+        />
+      </div>
 
       {/* SSS */}
       <section className="section home-faq" aria-labelledby="sss-baslik">

@@ -107,9 +107,15 @@ export const ORGANIZATION_ID = `${SITE_URL}/#organization`;
 export const PERSON_ID = `${SITE_URL}/#person`;
 export const WEBSITE_ID = `${SITE_URL}/#website`;
 
+const serviceAreas = OPENING_HOURS.map(({ location }) => ({
+  "@type": "AdministrativeArea",
+  name: location,
+  containedInPlace: { "@type": "City", name: ADDRESS.region },
+}));
+
 export function organizationSchema() {
   return {
-    "@type": ["ProfessionalService", "Psychologist"],
+    "@type": "Organization",
     "@id": ORGANIZATION_ID,
     name: SITE_NAME,
     alternateName: ["Rabia Bakıcı", "Rabia Bakıcı Klinik Psikolog"],
@@ -117,47 +123,28 @@ export function organizationSchema() {
     image: {
       "@type": "ImageObject",
       url: `${SITE_URL}${AUTHOR.image}`,
-      width: 800,
-      height: 600,
-      caption: `${SITE_NAME} — İstanbul Başakşehir'de çocuk ve ergenlerle çalışan klinik psikolog`,
+      width: 1100,
+      height: 1291,
+      caption: `${SITE_NAME} — Başakşehir ve Eyüpsultan’da çocuk ve ergenlerle çalışan klinik psikolog`,
     },
     logo: {
       "@type": "ImageObject",
       url: `${SITE_URL}/images/logo.jpg`,
-      width: 200,
-      height: 200,
+      width: 1024,
+      height: 1024,
     },
     telephone: PHONE,
     email: EMAIL,
     description:
-      "İstanbul Başakşehir'de çocuk ve ergenlerle çalışan klinik psikolog. Oyun terapisi, çocuklarda kaygı, davranış problemleri, psikolojik değerlendirme ve ebeveyn danışmanlığı.",
+      "Başakşehir ve Eyüpsultan’da çocuk ve ergenlerle çalışan klinik psikolog. Oyun terapisi, çocuklarda kaygı, davranış problemleri, psikolojik değerlendirme ve ebeveyn danışmanlığı.",
     founder: { "@id": PERSON_ID },
     address: {
       "@type": "PostalAddress",
-      addressLocality: ADDRESS.locality,
       addressRegion: ADDRESS.region,
-      postalCode: ADDRESS.postalCode,
       addressCountry: ADDRESS.country,
     },
-    geo: {
-      "@type": "GeoCoordinates",
-      latitude: ADDRESS.geo.latitude,
-      longitude: ADDRESS.geo.longitude,
-    },
-    openingHoursSpecification: OPENING_HOURS.map((slot) => ({
-      "@type": "OpeningHoursSpecification",
-      name: slot.location,
-      dayOfWeek: [...slot.days],
-      opens: slot.opens,
-      closes: slot.closes,
-    })),
     sameAs: [...SAME_AS],
-    areaServed: [
-      { "@type": "AdministrativeArea", name: "Başakşehir" },
-      { "@type": "AdministrativeArea", name: "Eyüpsultan" },
-      { "@type": "City", name: "İstanbul" },
-    ],
-    availableLanguage: ["Turkish"],
+    areaServed: serviceAreas,
     contactPoint: {
       "@type": "ContactPoint",
       contactType: "Randevu ve bilgi",
@@ -230,6 +217,7 @@ export function webPageSchema({
     description,
     inLanguage: "tr-TR",
     isPartOf: { "@id": WEBSITE_ID },
+    ...(type === "AboutPage" ? { mainEntity: { "@id": PERSON_ID } } : {}),
     ...(lastReviewed
       ? { lastReviewed, reviewedBy: { "@id": PERSON_ID } }
       : {}),
@@ -282,10 +270,7 @@ export function serviceSchema({
     serviceType: name,
     url: canonicalUrl(path),
     provider: { "@id": ORGANIZATION_ID },
-    areaServed: [
-      { "@type": "AdministrativeArea", name: "Başakşehir" },
-      { "@type": "City", name: "İstanbul" },
-    ],
+    areaServed: serviceAreas,
     audience: { "@type": "Audience", audienceType: "Çocuklar, ergenler ve ebeveynler" },
   };
 }
@@ -316,7 +301,6 @@ export function articleSchema({
     datePublished: published,
     dateModified: reviewed,
     author: { "@id": PERSON_ID },
-    reviewedBy: { "@id": PERSON_ID },
     publisher: { "@id": ORGANIZATION_ID },
   };
 }
