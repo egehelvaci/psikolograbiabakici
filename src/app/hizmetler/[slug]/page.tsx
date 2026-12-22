@@ -109,6 +109,11 @@ export default async function ServicePageRoute({ params }: Params) {
         title={service.h1}
         answer={service.answer}
       >
+        {service.slug === "cocuk-psikologu" && (
+          <Link href="#uzman-secimi" className="index-link mt-3">
+            Başakşehir ve Eyüpsultan için aile rehberine geç ↓
+          </Link>
+        )}
         <figure className={`service-detail-image service-${service.slug}`}>
           <ProtectedImage src={service.image} alt={service.imageAlt} fill priority sizes="(max-width: 928px) 100vw, 864px" className="object-cover" />
         </figure>

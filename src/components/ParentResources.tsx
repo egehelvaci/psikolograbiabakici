@@ -1,6 +1,6 @@
 export default function ParentResources() {
   return (
-    <section id="uzman-secimi" className="prose-block scroll-mt-32">
+    <section id="uzman-secimi" className="prose-block">
       <h2 className="display-3">Başakşehir ve Eyüpsultan’da çocuk psikoloğu seçerken</h2>
       <p>
         İlk telefon görüşmesinde çocuğunuzun yaşını ve hangi konuda bilgi
@@ -19,7 +19,7 @@ export default function ParentResources() {
         araştırma merkezinin yayınlarını da inceleyebilirsiniz. Aşağıdaki
         bağlantılar Millî Eğitim Bakanlığının eğitim kaynaklarına gider.
       </p>
-      <h3 id="basaksehir" className="title-3 scroll-mt-32">Başakşehir’de aileler için okul rehberliği</h3>
+      <h3 id="basaksehir" className="title-3">Başakşehir’de aileler için okul rehberliği</h3>
       <p>
         Çocuğunuz ortaöğretime geçtiğinde evdeki desteği nasıl sürdüreceğinizi
         düşünüyorsanız{" "}
@@ -28,7 +28,7 @@ export default function ParentResources() {
         </a>{" "}
         bakabilirsiniz.
       </p>
-      <h3 id="eyupsultan" className="title-3 scroll-mt-32">Eyüpsultan’da aileler için okul rehberliği</h3>
+      <h3 id="eyupsultan" className="title-3">Eyüpsultan’da aileler için okul rehberliği</h3>
       <p>
         Okul rehberlik servisiyle görüşmeden önce{" "}
         <a href="https://eyupram.meb.k12.tr/icerikler/eyupsultanrehberlikvearastirmamerkeziyayinkitapligi_15274460.html">

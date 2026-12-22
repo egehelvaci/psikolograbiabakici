@@ -17,8 +17,8 @@ export default function ScrollTopButton() {
 
   return (
     <button
-      onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-      className="fixed right-5 bottom-5 sm:right-7 sm:bottom-7 w-12 h-12 flex items-center justify-center rounded-full bg-surface border border-line-strong text-ink shadow-[var(--shadow-md)] hover:bg-primary hover:text-white hover:border-primary transition-colors duration-300 z-50"
+      onClick={() => window.scrollTo({ top: 0, behavior: "auto" })}
+      className="scroll-top-button fixed right-5 bottom-5 sm:right-7 sm:bottom-7 w-12 h-12 flex items-center justify-center rounded-full bg-surface border border-line-strong text-ink shadow-[var(--shadow-md)] hover:bg-primary hover:text-white hover:border-primary transition-colors duration-300 z-50"
       aria-label="Sayfanın başına dön"
     >
       <svg
