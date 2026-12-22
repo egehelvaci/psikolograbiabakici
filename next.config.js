@@ -74,7 +74,7 @@ const nextConfig = {
 
       // Eski tek sayfa yapısındaki bölüm adresleri artık gerçek sayfalar;
       // yalnızca yerini değiştiren eski adresler yönlendirilir.
-      { source: '/yorumlar', destination: '/#yorumlar', permanent: true },
+      { source: '/yorumlar', destination: '/', permanent: true },
       { source: '/blog', destination: '/kaynaklar/makaleler', permanent: true },
       { source: '/blog/:slug', destination: '/kaynaklar/makaleler/:slug', permanent: true },
       { source: '/makaleler', destination: '/kaynaklar/makaleler', permanent: true },

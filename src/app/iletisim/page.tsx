@@ -7,13 +7,10 @@ import PageIntro from "@/components/PageIntro";
 import TrackedLink from "@/components/TrackedLink";
 import { breadcrumbSchema, buildMetadata, graph, webPageSchema } from "@/lib/seo";
 import {
-  ADDRESS,
   EMAIL,
   INSTAGRAM_URL,
   LAST_REVIEWED,
   LINKEDIN_URL,
-  OPENING_HOURS_DISPLAY,
-  PRACTICE_LOCATIONS,
   PHONE,
   PHONE_DISPLAY,
   RESPONSE_TIME_DISPLAY,
@@ -23,7 +20,7 @@ import {
 const PATH = "/iletisim";
 const TITLE = "İletişim ve Randevu | Klinik Psikolog Rabia Bakıcı";
 const DESCRIPTION =
-  "Klinik Psikolog Rabia Bakıcı ile randevu için iletişime geçin. Başakşehir ve Eyüpsultan’daki görüşme günlerini ve saatlerini inceleyin.";
+  "Klinik Psikolog Rabia Bakıcı’nın telefon ve e-posta bilgilerine ulaşın. Ebeveyn görüşmesi ve randevu süreciyle ilgili sorularınızı iletin.";
 
 export const metadata: Metadata = buildMetadata({
   title: TITLE,
@@ -54,7 +51,7 @@ export default function ContactPage() {
 
       <PageIntro
         breadcrumbs={BREADCRUMBS}
-        eyebrow="Başakşehir ve Eyüpsultan"
+        eyebrow="İletişim"
         title="İletişim ve Randevu"
         answer="Randevu talebinizi WhatsApp üzerinden ya da telefonla iletebilirsiniz. Mesajınıza çocuğunuzun yaşını ve kısaca başvuru nedeninizi eklemeniz, uygun bir görüşme planlamayı kolaylaştırır."
       />
@@ -64,14 +61,6 @@ export default function ContactPage() {
           <div className="lg:col-span-5 order-2 lg:order-1">
             <h2 className="display-3 mb-6">İletişim bilgileri</h2>
             <dl className="contact-list">
-              <div>
-                <dt>Görüşme ilçeleri</dt>
-                <dd>
-                  <address className="not-italic">
-                    {ADDRESS.display}, {ADDRESS.countryName}
-                  </address>
-                </dd>
-              </div>
               <div>
                 <dt>Telefon</dt>
                 <dd>
@@ -112,12 +101,6 @@ export default function ContactPage() {
                 </dd>
               </div>
               <div>
-                <dt>Görüşme saatleri</dt>
-                <dd>
-                  {OPENING_HOURS_DISPLAY}
-                </dd>
-              </div>
-              <div>
                 <dt>Dönüş süresi</dt>
                 <dd>{RESPONSE_TIME_DISPLAY}</dd>
               </div>
@@ -154,23 +137,17 @@ export default function ContactPage() {
 
         <div className="mt-[var(--section-y)] grid lg:grid-cols-12 gap-12 lg:gap-16">
           <div className="lg:col-span-7">
-            <h2 id="saatler" className="display-3 mb-6 scroll-mt-32">Görüşme günleri</h2>
-            <ul className="space-y-6">
-              {PRACTICE_LOCATIONS.map(({ id, location, schedule }) => (
-                <li key={id}>
-                  <Link className="underline underline-offset-4" href={`/hizmetler/cocuk-psikologu#${id}`}>
-                    {location} çocuk psikoloğu görüşmeleri
-                  </Link>
-                  <p className="mt-1">{schedule}</p>
-                </li>
-              ))}
-            </ul>
+            <h2 className="display-3 mb-6">İlk görüşme öncesinde</h2>
+            <p className="mb-4">İlk görüşmeye kim katılır? Çocuğunuzu görüşmeye nasıl hazırlayabilirsiniz?</p>
+            <Link className="underline underline-offset-4" href="/hizmetler/cocuk-psikologu">
+              Çocuk psikoloğu ile görüşme rehberi
+            </Link>
           </div>
 
           <div className="lg:col-span-5 content-main">
             <section className="prose-block">
               <h2 className="title-3">Randevu öncesinde</h2>
-              <p>Görüşmek istediğiniz ilçeyi ve size uygun saatleri iletebilirsiniz. Tam adres yalnızca randevu onayında paylaşılır.</p>
+              <p>Görüşmenin nerede yapılacağını, kimlerin katılacağını ve ne kadar süreceğini randevuyu kesinleştirmeden önce sorabilirsiniz.</p>
             </section>
             <section className="prose-block">
               <h2 className="title-3">Erişilebilirlik</h2>

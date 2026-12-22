@@ -3,7 +3,6 @@ import TrackedLink from "@/components/TrackedLink";
 import {
   APPOINTMENT_MESSAGE,
   CTA_PRIMARY_LABEL,
-  OPENING_HOURS_DISPLAY,
   PHONE,
   PHONE_DISPLAY,
   RESPONSE_TIME_DISPLAY,
@@ -42,7 +41,7 @@ export default function CtaBand({
                 "Nasıl ilerlemek istediğinizden emin değilseniz, önce yalnızca ebeveyn görüşmesi planlayabiliriz. Görüşmede durumu birlikte değerlendirir ve uygun adımı belirleriz."}
             </p>
             <p className="text-sm text-ink-soft/85 mt-4">
-              {RESPONSE_TIME_DISPLAY} Görüşme saatleri: {OPENING_HOURS_DISPLAY}.
+              {RESPONSE_TIME_DISPLAY}
             </p>
           </div>
           <div className="cta-band-actions">

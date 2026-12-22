@@ -7,12 +7,12 @@ import ProtectedImage from "@/components/ProtectedImage";
 import RelatedLinks from "@/components/RelatedLinks";
 import { SERVICES } from "@/content/services";
 import { breadcrumbSchema, buildMetadata, graph, webPageSchema } from "@/lib/seo";
-import { AUTHOR, LAST_REVIEWED, OPENING_HOURS_DISPLAY, PRACTICE_AGE_RANGE } from "@/lib/site";
+import { AUTHOR, LAST_REVIEWED, PRACTICE_AGE_RANGE } from "@/lib/site";
 
 const PATH = "/hakkimda";
 const TITLE = "Klinik Psikolog Rabia Bakıcı | Eğitimim ve Deneyimim";
 const DESCRIPTION =
-  "Klinik Psikolog Rabia Bakıcı'nın eğitim geçmişi, çalışma yaklaşımı, çalıştığı yaş grupları ve etik ilkeleri. Başakşehir ve Eyüpsultan’da görüşmeler.";
+  "Klinik Psikolog Rabia Bakıcı'nın eğitim geçmişi, çalışma yaklaşımı, çalıştığı yaş grupları ve etik ilkeleri.";
 
 export const metadata: Metadata = buildMetadata({
   title: TITLE,
@@ -103,7 +103,7 @@ export default function AboutPage() {
         breadcrumbs={BREADCRUMBS}
         eyebrow="Hakkımda"
         title={`${AUTHOR.title} ${AUTHOR.name}`}
-        answer={`Başakşehir ve Eyüpsultan’da ${PRACTICE_AGE_RANGE} yaş arası çocuk ve ergenlerle çalışan bir klinik psikoloğum. Görüşmelerimde oyun terapisine ve ebeveynlerle iş birliğine yer veriyorum.`}
+        answer={`${PRACTICE_AGE_RANGE} yaş arası çocuk ve ergenlerle çalışan bir klinik psikoloğum. Görüşmelerimde oyun terapisine ve ebeveynlerle iş birliğine yer veriyorum.`}
       />
 
       <section className="container mx-auto px-5 lg:px-8 pb-[var(--section-y)]">
@@ -127,12 +127,6 @@ export default function AboutPage() {
               <div>
                 <dt>Görüşme dili</dt>
                 <dd>Türkçe</dd>
-              </div>
-              <div>
-                <dt>Konum ve saatler</dt>
-                <dd>
-                  {OPENING_HOURS_DISPLAY}
-                </dd>
               </div>
             </dl>
           </div>

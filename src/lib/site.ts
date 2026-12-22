@@ -7,7 +7,7 @@
  */
 export const SITE_URL = "https://psikolograbiabakici.com";
 export const SITE_NAME = "Klinik Psikolog Rabia Bakıcı";
-export const SITE_TAGLINE = "Çocuk ve ergen psikolojisi · Başakşehir ve Eyüpsultan, İstanbul";
+export const SITE_TAGLINE = "Çocuk ve ergen psikolojisi · İstanbul";
 export const PHONE = "+905452855283";
 export const PHONE_DISPLAY = "+90 (545) 285 52 83";
 export const EMAIL = "psikolograbiabakici@gmail.com";
@@ -17,31 +17,6 @@ export const INSTAGRAM_URL =
 export const LINKEDIN_URL =
   "https://www.linkedin.com/in/rabia-bak%C4%B1c%C4%B1-897664276";
 
-/**
- * Adres bilgisi ilçe düzeyinde yayımlanır. Danışan gizliliği gereği açık
- * sokak adresi siteye konulmaz; kesin adres randevu onayında paylaşılır.
- */
-export const ADDRESS = {
-  region: "İstanbul",
-  country: "TR",
-  countryName: "Türkiye",
-  /** Görünür metinlerde ve yapısal veride aynı biçimde kullanılır. */
-  display: "Başakşehir · Eyüpsultan, İstanbul",
-} as const;
-
-export const OPENING_HOURS = [
-  { id: "basaksehir", location: "Başakşehir", days: ["Tuesday"], opens: "12:00", closes: "19:00" },
-  { id: "eyupsultan", location: "Eyüpsultan", days: ["Wednesday", "Thursday", "Friday"], opens: "12:00", closes: "20:00" },
-] as const;
-
-const DAY_NAMES = { Tuesday: "Salı", Wednesday: "Çarşamba", Thursday: "Perşembe", Friday: "Cuma" };
-export const PRACTICE_LOCATIONS = OPENING_HOURS.map(slot => ({
-  ...slot,
-  schedule: `${slot.days.map(day => DAY_NAMES[day]).join(", ")} (${slot.opens}–${slot.closes})`,
-}));
-export const OPENING_HOURS_DISPLAY = PRACTICE_LOCATIONS.map(({ location, schedule }) =>
-  `${location}: ${schedule}`
-).join(" · ");
 export const PRACTICE_AGE_RANGE = "2–14";
 
 /** İletişime dönüş süresi — abartısız ve tutulabilir bir taahhüt. */
@@ -56,13 +31,16 @@ export const AUTHOR = {
   title: "Klinik Psikolog",
   credentials: "Klinik Psikoloji Yüksek Lisansı",
   shortBio:
-    `Başakşehir ve Eyüpsultan’da ${PRACTICE_AGE_RANGE} yaş arası çocuk ve ergenlerle çalışan klinik psikolog. Oyun terapisi ve ebeveyn danışmanlığı alanlarında çalışır.`,
+    `${PRACTICE_AGE_RANGE} yaş arası çocuk ve ergenlerle çalışan klinik psikolog. Oyun terapisi ve ebeveyn danışmanlığı alanlarında çalışır.`,
   image: "/images/rabiabakici.jpg",
   profileUrl: "/hakkimda",
 } as const;
 
 /** Klinik doğruluk gözden geçirmesinin yapıldığı tarih (ISO). */
 export const LAST_REVIEWED = "2026-08-03";
+
+/** Site düzenleme tarihi, klinik inceleme tarihinden ayrıdır. */
+export const SITE_UPDATED = "2026-12-23";
 
 /** Acil durum bilgilendirmesi — sitenin acil hizmet olmadığı her sayfada belirtilir. */
 export const EMERGENCY = {

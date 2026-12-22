@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRef, useState } from "react";
 import { trackEvent } from "@/lib/analytics";
-import { PRACTICE_LOCATIONS, RESPONSE_TIME_DISPLAY, whatsappLink } from "@/lib/site";
+import { RESPONSE_TIME_DISPLAY, whatsappLink } from "@/lib/site";
 
 type Errors = Partial<Record<"name" | "phone" | "topic" | "consent", string>>;
 
@@ -48,7 +48,6 @@ export default function ContactForm() {
     const name = String(data.get("name") ?? "").trim();
     const phone = String(data.get("phone") ?? "").trim();
     const topic = String(data.get("topic") ?? "").trim();
-    const district = PRACTICE_LOCATIONS.find(item => item.id === data.get("district"));
     const childAge = String(data.get("childAge") ?? "").trim();
     const message = String(data.get("message") ?? "").trim();
     const consent = data.get("consent") === "on";
@@ -73,7 +72,6 @@ export default function ContactForm() {
       `Ad: ${name}`,
       `Telefon: ${phone}`,
       `Konu: ${topic}`,
-      district ? `Görüşme yeri: ${district.location}` : "",
       childAge ? `Çocuğun yaşı: ${childAge}` : "",
       message ? `Not: ${message}` : "",
     ].filter(Boolean);
@@ -230,15 +228,6 @@ export default function ContactForm() {
           ) : null}
         </div>
         <div>
-          <label htmlFor="district" className="field-label">Görüşme yeri</label>
-          <select id="district" name="district" className="input" defaultValue="" onInput={onFirstInput}>
-            <option value="">Fark etmez</option>
-            {PRACTICE_LOCATIONS.map(({ id, location }) => (
-              <option key={id} value={id}>{location}</option>
-            ))}
-          </select>
-        </div>
-        <div className="sm:col-span-2">
           <label htmlFor="childAge" className="field-label">
             Çocuğun yaşı
           </label>

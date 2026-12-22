@@ -4,14 +4,12 @@ import TrackedLink from "@/components/TrackedLink";
 import { LEGAL_NAV, MAIN_NAV } from "@/content/navigation";
 import { SERVICES } from "@/content/services";
 import {
-  ADDRESS,
   AUTHOR,
   EMAIL,
   EMERGENCY,
   INSTAGRAM_URL,
   LINKEDIN_URL,
-  LAST_REVIEWED,
-  OPENING_HOURS_DISPLAY,
+  SITE_UPDATED,
   PHONE,
   PHONE_DISPLAY,
   SITE_NAME,
@@ -99,7 +97,6 @@ export default function SiteFooter() {
           <div>
             <h2 className="footer-heading">İletişim</h2>
             <address className="not-italic footer-list">
-              <p>{ADDRESS.display}</p>
               <p>
                 <TrackedLink
                   href={`tel:${PHONE}`}
@@ -119,7 +116,6 @@ export default function SiteFooter() {
                   {EMAIL}
                 </TrackedLink>
               </p>
-              <p>{OPENING_HOURS_DISPLAY}</p>
             </address>
             <TrackedLink
               href={whatsappLink()}
@@ -142,8 +138,8 @@ export default function SiteFooter() {
             &copy; {year} {SITE_NAME}. Tüm hakları saklıdır.
           </p>
           <p>
-            İçerikler {new Date(LAST_REVIEWED).toLocaleDateString("tr-TR")} tarihinde
-            gözden geçirildi.
+            Son güncelleme {new Date(SITE_UPDATED).toLocaleDateString("tr-TR")} ·{" "}
+            <a className="underline" href={`mailto:${EMAIL}`}>Site editörüne ulaşın</a>
           </p>
         </div>
       </div>

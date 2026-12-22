@@ -10,7 +10,7 @@ yürütüleceğini açıklar.
 
 | Konu | Dosya |
 | --- | --- |
-| İşletme bilgileri, NAP, saatler, sosyal profiller, analitik kimlikleri | `src/lib/site.ts` |
+| İletişim bilgileri, sosyal profiller, analitik kimlikleri | `src/lib/site.ts` |
 | Metadata ve JSON-LD üreticileri | `src/lib/seo.ts` |
 | GA4 olay gönderimi ve gizlilik filtresi | `src/lib/analytics.ts` |
 | Hizmet içerikleri (8) | `src/content/services.ts` |
@@ -19,11 +19,9 @@ yürütüleceğini açıklar.
 | SSS | `src/content/faq.ts` |
 | Yasal metinler | `src/content/legal.ts` |
 | Menü yapısı | `src/content/navigation.ts` |
-| Referanslar ve rıza durumu | `src/content/testimonials.ts` |
+| Yayında olmayan yorum arşivi | `src/content/testimonials.ts` |
 
-Telefon, e-posta, ilçe, çalışma saatleri gibi bilgiler yalnızca
-`src/lib/site.ts` içinde değiştirilir. Sayfalar, footer, yapısal veri ve
-iletişim formu bu tek kaynaktan beslenir; böylece NAP tutarlılığı bozulmaz.
+Telefon ve e-posta bilgileri `src/lib/site.ts` içinde yönetilir.
 
 ---
 
@@ -51,7 +49,7 @@ npm run smoke      # çalışan sunucuda rota ve yönlendirme kontrolü
 ```
 
 `npm run smoke`, sunucu ayakta iken (varsayılan `http://localhost:3000`)
-25 adresin durum kodunu ve eski adreslerin kalıcı yönlendirme hedeflerini
+28 adresin durum kodunu ve eski adreslerin kalıcı yönlendirme hedeflerini
 doğrular. Başka bir ortamı denetlemek için taban adres verilebilir:
 `node scripts/route-smoke.mjs https://psikolograbiabakici.com`
 
@@ -103,20 +101,15 @@ Bu adımlar kod tarafından yapılamaz; yayına alma sonrasında bir kez yürüt
 
 ### 4.3 Google Business Profile
 
-1. Kategori: birincil "Psikolog"; ikincil "Aile danışmanı".
-2. Hizmet listesini `src/content/services.ts` içindeki sekiz başlıkla aynı
-   yazın.
-3. Adres alanı: açık adres yayımlanmadığı için hizmet bölgesi olarak
-   Başakşehir ve çevre ilçeler girilir; işletme adı ve telefon `site.ts`
-   içindeki değerlerle harfi harfine aynı olmalıdır.
-4. Çalışma saatlerini `OPENING_HOURS` ile eşitleyin.
-5. Web sitesi alanına `https://psikolograbiabakici.com/iletisim` girin.
-6. Yorum toplarken teşvik/ödül kullanılmaz; yorumlar sitede yıldız
-   işaretlemesi olarak kullanılmaz.
+İki ilçe için teyit edilmiş çalışma yeri kaydı yoktur. İşletme konumu,
+yaklaşık harita işareti, yerel çalışma saatleri ve hizmet bölgesi yayımlanmaz.
+Aile yorumları arşivde kalır. [Google İşletme Profili kuralları](https://support.google.com/business/answer/3038177?hl=tr)
+ve [Sağlık Bakanlığı tanıtım yönetmeliği](https://antalyaism.saglik.gov.tr/TR-366500/saglik-hizmetlerinde-tanitim-ve-bilgilendirme--faaliyetleri-hakkinda-yonetmelik.html)
+esas alınır.
 
-### 4.4 NAP tutarlılığı
+### 4.4 İletişim bilgileri
 
-İşletme adı, telefon ve ilçe bilgisi şu kanallarda birebir aynı yazılmalıdır:
+Ad ve telefon bilgisi şu kanallarda birebir aynı yazılmalıdır:
 web sitesi, Google Business Profile, Instagram biyografisi, LinkedIn profili,
 yerel dizin kayıtları. Değişiklik gerektiğinde önce `src/lib/site.ts`
 güncellenir, sonra dış kanallar eşitlenir.
@@ -196,9 +189,7 @@ Her yeni içerik için:
   kaynağı bulunmadığı için arama sonuçlarında yıldız gösterimi hedeflenmiyor
   (PRD §9.5, §13). Denetim betiği bu işaretlemenin geri eklenmesini hata
   olarak raporlar.
-- **Açık adres yayımlanmıyor.** Danışan gizliliği gereği yalnızca ilçe
-  düzeyinde bilgi verilir; tam adres randevu onayında paylaşılır. Yapısal
-  veride `streetAddress` alanı bu nedenle boş bırakılmıştır.
+- **Yerel kaynaklar.** Başakşehir ve Eyüpsultan, ailelere yönelik MEB kaynaklarının bulunduğu rehberde geçer. Bu kurumlarla çalışma ilişkisi belirtilmez.
 - **Form verisi sunucuda saklanmıyor.** İletişim formu, girilen bilgileri
   WhatsApp mesajına dönüştürür; site tarafında hiçbir kişisel veri
   kaydedilmez veya bir uç noktaya gönderilmez.

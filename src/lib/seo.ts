@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
 import {
-  ADDRESS,
   AUTHOR,
   EMAIL,
-  OPENING_HOURS,
   PHONE,
   SAME_AS,
   SITE_NAME,
@@ -107,12 +105,6 @@ export const ORGANIZATION_ID = `${SITE_URL}/#organization`;
 export const PERSON_ID = `${SITE_URL}/#person`;
 export const WEBSITE_ID = `${SITE_URL}/#website`;
 
-const serviceAreas = OPENING_HOURS.map(({ location }) => ({
-  "@type": "AdministrativeArea",
-  name: location,
-  containedInPlace: { "@type": "City", name: ADDRESS.region },
-}));
-
 export function organizationSchema() {
   return {
     "@type": "Organization",
@@ -125,7 +117,7 @@ export function organizationSchema() {
       url: `${SITE_URL}${AUTHOR.image}`,
       width: 1100,
       height: 1291,
-      caption: `${SITE_NAME} — Başakşehir ve Eyüpsultan’da çocuk ve ergenlerle çalışan klinik psikolog`,
+      caption: `${SITE_NAME} — Çocuk ve ergenlerle çalışan klinik psikolog`,
     },
     logo: {
       "@type": "ImageObject",
@@ -136,15 +128,9 @@ export function organizationSchema() {
     telephone: PHONE,
     email: EMAIL,
     description:
-      "Başakşehir ve Eyüpsultan’da çocuk ve ergenlerle çalışan klinik psikolog. Oyun terapisi, çocuklarda kaygı, davranış problemleri, psikolojik değerlendirme ve ebeveyn danışmanlığı.",
+      "Çocuk ve ergenlerle çalışan klinik psikolog. Oyun terapisi, çocuklarda kaygı, davranış problemleri, psikolojik değerlendirme ve ebeveyn danışmanlığı.",
     founder: { "@id": PERSON_ID },
-    address: {
-      "@type": "PostalAddress",
-      addressRegion: ADDRESS.region,
-      addressCountry: ADDRESS.country,
-    },
     sameAs: [...SAME_AS],
-    areaServed: serviceAreas,
     contactPoint: {
       "@type": "ContactPoint",
       contactType: "Randevu ve bilgi",
@@ -271,7 +257,6 @@ export function serviceSchema({
     mainEntityOfPage: { "@id": `${canonicalUrl(path)}#webpage` },
     url: canonicalUrl(path),
     provider: { "@id": ORGANIZATION_ID },
-    areaServed: serviceAreas,
     audience: { "@type": "Audience", audienceType: "Çocuklar, ergenler ve ebeveynler" },
   };
 }

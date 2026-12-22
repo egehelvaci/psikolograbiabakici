@@ -49,7 +49,7 @@ export const metadata: Metadata = {
     template: `%s | ${SITE_NAME}`,
   },
   description:
-    "Başakşehir ve Eyüpsultan’da 2–14 yaş arası çocuk ve ergenler için psikolojik destek, oyun terapisi ve ebeveyn danışmanlığı. Görüşme saatleri ve randevu.",
+    "Klinik Psikolog Rabia Bakıcı’nın çocuk ve ergen psikolojisi, oyun terapisi ve ebeveyn görüşmeleri üzerine yazıları. 2–14 yaş için ailelere bilgiler.",
   authors: [{ name: "Rabia Bakıcı", url: `${SITE_URL}/hakkimda` }],
   creator: "Rabia Bakıcı",
   publisher: "Rabia Bakıcı",

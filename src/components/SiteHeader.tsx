@@ -6,7 +6,7 @@ import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { MAIN_NAV } from "@/content/navigation";
-import { APPOINTMENT_MESSAGE, AUTHOR, ADDRESS, whatsappLink } from "@/lib/site";
+import { APPOINTMENT_MESSAGE, AUTHOR, whatsappLink } from "@/lib/site";
 import { trackEvent } from "@/lib/analytics";
 import ProtectedImage from "./ProtectedImage";
 
@@ -73,7 +73,6 @@ export default function SiteHeader() {
               </nav>
               <aside className="menu-photo"><ProtectedImage src={AUTHOR.image} alt="Klinik Psikolog Rabia Bakıcı" fill sizes="340px" /></aside>
             </div>
-            <p className="menu-address">{ADDRESS.display}</p>
           </div>
         )}
       </dialog>

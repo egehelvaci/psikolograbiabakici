@@ -8,21 +8,17 @@ import FaqList from "@/components/FaqList";
 import JsonLd from "@/components/JsonLd";
 import ProtectedImage from "@/components/ProtectedImage";
 import Reveal from "@/components/Reveal";
-import TestimonialGallery from "@/components/TestimonialGallery";
 import PracticeIndex from "@/components/PracticeIndex";
 import TrackedLink from "@/components/TrackedLink";
 import { CONCERNS } from "@/content/concerns";
 import { HOME_FAQS } from "@/content/faq";
 import { SERVICES } from "@/content/services";
-import { TESTIMONIAL_DISCLOSURE } from "@/content/testimonials";
 import { buildMetadata, faqSchema, graph, webPageSchema } from "@/lib/seo";
 import {
-  ADDRESS,
   APPOINTMENT_MESSAGE,
   AUTHOR,
   EMAIL,
   LAST_REVIEWED,
-  OPENING_HOURS_DISPLAY,
   PHONE,
   PHONE_DISPLAY,
   whatsappLink,
@@ -30,14 +26,14 @@ import {
 
 const TITLE = "Klinik Psikolog Rabia Bakıcı | Çocuk ve Ergen Psikoloğu";
 const DESCRIPTION =
-  "Başakşehir ve Eyüpsultan’da 2–14 yaş arası çocuk ve ergenler için psikolojik destek, oyun terapisi ve ebeveyn danışmanlığı. Görüşme saatleri ve randevu.";
+  "Klinik Psikolog Rabia Bakıcı’nın çocuk ve ergen psikolojisi, oyun terapisi ve ebeveyn görüşmeleri üzerine yazıları. 2–14 yaş için ailelere bilgiler.";
 
 export const metadata: Metadata = buildMetadata({
   title: TITLE,
   description: DESCRIPTION,
   path: "/",
   ogImageAlt:
-    "Klinik Psikolog Rabia Bakıcı — Başakşehir ve Eyüpsultan, çocuk ve ergen psikolojisi",
+    "Klinik Psikolog Rabia Bakıcı — çocuk ve ergen psikolojisi",
 });
 
 const PROCESS = [
@@ -165,23 +161,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Yorumlar */}
-      <section id="yorumlar" className="section home-testimonials" aria-labelledby="yorumlar-baslik">
-        <div className="container mx-auto px-5 lg:px-8">
-          <Reveal>
-            <div className="max-w-3xl mb-10">
-              <span className="eyebrow mb-4">Aile geri bildirimleri</span>
-              <h2 id="yorumlar-baslik" className="display-2">
-                Ailelerin sözleriyle
-              </h2>
-              <p className="text-sm text-ink-soft/85 mt-5">{TESTIMONIAL_DISCLOSURE}</p>
-            </div>
-          </Reveal>
-          <Reveal>
-            <TestimonialGallery />
-          </Reveal>
-        </div>
-      </section>
 
       <div className="container mx-auto px-5 lg:px-8">
         <RelatedLinks
@@ -226,8 +205,6 @@ export default function Home() {
               event="generate_lead" eventParams={{ method: "whatsapp", cta_location: "home_contact" }}>WhatsApp ile randevu <ArrowUpRight size={17} aria-hidden="true" /></TrackedLink>
           </div>
           <div className="invitation-details">
-            <p>{ADDRESS.display}</p>
-            <p>{OPENING_HOURS_DISPLAY}</p>
             <TrackedLink href={`tel:${PHONE}`} event="click_phone" eventParams={{ cta_location: "home_contact" }}>{PHONE_DISPLAY}</TrackedLink>
             <TrackedLink href={`mailto:${EMAIL}`} event="click_email" eventParams={{ cta_location: "home_contact" }}>{EMAIL}</TrackedLink>
             <Link href="/iletisim" className="index-link">İletişim ve randevu formu <ArrowRight size={16} aria-hidden="true" /></Link>

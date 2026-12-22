@@ -11,14 +11,14 @@ export const SERVICES: ServicePage[] = [
     image: "/images/atolye-cocuk.webp",
     imageAlt: "Renkli kâğıtları bir araya getiren bir çocuk",
     navLabel: "Çocuk Psikoloğu",
-    h1: "Başakşehir ve Eyüpsultan’da Çocuk Psikoloğu",
-    metaTitle: "Başakşehir ve Eyüpsultan Çocuk Psikoloğu | Rabia Bakıcı",
+    h1: "Çocuk Psikoloğu ile İlk Görüşme",
+    metaTitle: "Çocuk Psikoloğu Seçimi | Başakşehir ve Eyüpsultan Rehberi",
     metaDescription:
-      "Klinik Psikolog Rabia Bakıcı ile Başakşehir ve Eyüpsultan’da 2–12 yaş için yüz yüze çocuk psikoloğu görüşmeleri. İlk görüşme, seans süresi ve randevu günleri.",
+      "Başakşehir ve Eyüpsultan’da çocuk psikoloğu arayan aileler için ilk görüşme, uzman seçimi, ebeveyn katılımı ve okul rehberliği kaynakları.",
     summary:
-      "Başakşehir ve Eyüpsultan’da 2–12 yaş arası çocuklar için kaygı, öfke, okula uyum ve arkadaşlık sorunları üzerine görüşmeler.",
+      "2–12 yaş arası çocuklar için kaygı, öfke, okula uyum ve arkadaşlık sorunları üzerine görüşmeler.",
     answer:
-      "Klinik Psikolog Rabia Bakıcı, Başakşehir ve Eyüpsultan’da 2–12 yaş arası çocuklarla yüz yüze çalışır. İlk görüşme genellikle ebeveynlerle yapılır. Evde ve okulda gözlemlediklerinizi anlatabilir, çocuğunuzun ilk seansına nasıl hazırlanacağınızı konuşabilirsiniz.",
+      "2–12 yaş arası çocuklar için ilk görüşme genellikle ebeveynlerle yapılır. Evde ve okulda gözlemlediklerinizi anlatabilir, çocuğunuzun ilk seansına nasıl hazırlanacağınızı konuşabilirsiniz.",
     suitableFor: [
       "Son dönemde belirgin bir davranış değişikliği fark ettiğiniz çocuklar",
       "Kaygı, korku ya da aşırı endişe belirtileri gösteren çocuklar",
@@ -164,8 +164,8 @@ export const SERVICES: ServicePage[] = [
     image: "/images/atolye-ergen.webp",
     imageAlt: "Pencere kenarında çizim defterini tutan bir genç",
     navLabel: "Ergen Psikolojisi",
-    h1: "Başakşehir ve Eyüpsultan’da Ergen Psikolojisi",
-    metaTitle: "Ergen Psikoloğu | Başakşehir ve Eyüpsultan | Rabia Bakıcı",
+    h1: "Ergen Psikolojisi",
+    metaTitle: "Ergen Psikoloğu | Klinik Psikolog Rabia Bakıcı",
     metaDescription:
       "Ergenlerle psikolojik destek çalışması: kaygı, öfke, iletişim sorunları, okul ve akran baskısı. Gizlilik, ebeveyn katılımı ve süreç bilgileri.",
     summary:
@@ -300,10 +300,10 @@ export const SERVICES: ServicePage[] = [
     image: "/images/atolye-oyun.webp",
     imageAlt: "Ahşap kemerlerle oynayan bir çocuğun elleri",
     navLabel: "Oyun Terapisi",
-    h1: "Başakşehir ve Eyüpsultan’da Oyun Terapisi",
-    metaTitle: "Oyun Terapisi | Başakşehir ve Eyüpsultan | Rabia Bakıcı",
+    h1: "Oyun Terapisi",
+    metaTitle: "Oyun Terapisi | Klinik Psikolog Rabia Bakıcı",
     metaDescription:
-      "Oyun terapisi nedir, hangi yaşlara uygundur ve seanslar nasıl işler? Başakşehir ve Eyüpsultan’daki görüşmeler, ebeveyn katılımı ve randevu bilgileri.",
+      "Oyun terapisi nedir, hangi yaşlara uygundur ve seanslar nasıl işler? Ebeveyn katılımı ve ilk görüşmeye hazırlık hakkında bilgi alın.",
     summary:
       "Çocuğun duygularını oyunun doğal dili aracılığıyla ifade ettiği, yapılandırılmış terapi yaklaşımı.",
     answer:
@@ -442,7 +442,7 @@ export const SERVICES: ServicePage[] = [
     imageAlt: "Çocuğun oyun odasında yaratıcı materyallerle ilgilendiği an",
     navLabel: "Psikolojik Değerlendirme",
     h1: "Çocuklarda Psikolojik Değerlendirme",
-    metaTitle: "Psikolojik Değerlendirme | Başakşehir ve Eyüpsultan",
+    metaTitle: "Psikolojik Değerlendirme | Rabia Bakıcı",
     metaDescription:
       "Çocuklarda psikolojik değerlendirme süreci: hangi alanlar incelenir, kaç görüşme sürer, geri bildirim nasıl verilir ve değerlendirmenin sınırları nelerdir?",
     summary:
@@ -583,7 +583,7 @@ export const SERVICES: ServicePage[] = [
     imageAlt: "Çocuğun sakin bir ortamda odaklandığı an",
     navLabel: "Kaygı Desteği",
     h1: "Çocuklarda Kaygı Terapisi",
-    metaTitle: "Çocuklarda Kaygı Terapisi | Başakşehir ve Eyüpsultan",
+    metaTitle: "Çocuklarda Kaygı Terapisi | Rabia Bakıcı",
     metaDescription:
       "Çocuklarda kaygı belirtileri, ayrılık kaygısı ve okul kaygısında terapi süreci. Ebeveynin rolü, seans düzeni ve iki ilçedeki görüşmeler için randevu bilgileri.",
     summary:
@@ -715,7 +715,7 @@ export const SERVICES: ServicePage[] = [
     imageAlt: "Çocuğun neşeli ve özgür bir etkinlik yaptığı an",
     navLabel: "Davranış Problemleri",
     h1: "Çocuklarda Davranış Problemleri",
-    metaTitle: "Çocuklarda Davranış Problemleri | Başakşehir ve Eyüpsultan",
+    metaTitle: "Çocuklarda Davranış Problemleri | Rabia Bakıcı",
     metaDescription:
       "Öfke nöbetleri, inatlaşma, kurallara uymama ve saldırgan davranışlarda psikolojik destek. Süreç, ebeveyn danışmanlığı ve randevu bilgileri.",
     summary:
@@ -848,9 +848,9 @@ export const SERVICES: ServicePage[] = [
     imageAlt: "Birlikte kile şekil veren ebeveyn ve çocuk",
     navLabel: "Aile ve Ebeveyn Danışmanlığı",
     h1: "Aile ve Ebeveyn Danışmanlığı",
-    metaTitle: "Aile ve Ebeveyn Danışmanlığı | Başakşehir ve Eyüpsultan",
+    metaTitle: "Aile ve Ebeveyn Danışmanlığı | Rabia Bakıcı",
     metaDescription:
-      "Başakşehir ve Eyüpsultan’da ebeveyn danışmanlığı kapsamında sınır koyma, tutarlılık, kardeş ilişkileri ve aile içi iletişim konularında nasıl çalışılır?",
+      "Ebeveyn danışmanlığı kapsamında sınır koyma, tutarlılık, kardeş ilişkileri ve aile içi iletişim konularında nasıl çalışılır?",
     summary:
       "Ebeveynlik yaklaşımını, aile içi iletişimi ve sınırları birlikte gözden geçirdiğimiz yapılandırılmış danışmanlık.",
     answer:
@@ -981,7 +981,7 @@ export const SERVICES: ServicePage[] = [
     imageAlt: "Çocukların sınıfta birlikte öğrendiği bir an",
     navLabel: "Sosyal Beceri Desteği",
     h1: "Çocuklarda Sosyal Beceri Desteği",
-    metaTitle: "Çocuklarda Sosyal Beceri Desteği | Başakşehir ve Eyüpsultan",
+    metaTitle: "Çocuklarda Sosyal Beceri Desteği | Rabia Bakıcı",
     metaDescription:
       "Arkadaşlık kurma, paylaşma, sıra bekleme ve çatışma çözme becerilerinde çocuklara yönelik yapılandırılmış destek çalışması.",
     summary:

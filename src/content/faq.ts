@@ -1,5 +1,5 @@
 import type { Faq } from "./types";
-import { OPENING_HOURS_DISPLAY, PRACTICE_AGE_RANGE } from "@/lib/site";
+import { PRACTICE_AGE_RANGE } from "@/lib/site";
 
 export type FaqGroup = {
   id: string;
@@ -143,22 +143,17 @@ export const FAQ_GROUPS: FaqGroup[] = [
   },
   {
     id: "konum",
-    title: "Konum ve ulaşım",
+    title: "Görüşme öncesi hazırlık",
     items: [
       {
-        question: "Görüşmeler nerede yapılıyor?",
+        question: "Randevuyu kesinleştirmeden önce neleri sormalıyım?",
         answer:
-          "Görüşmeler İstanbul’da Başakşehir ve Eyüpsultan’da yapılıyor. Tam adres ve ulaşım bilgileri randevunuz onaylandığında sizinle paylaşılıyor.",
+          "Görüşmenin yapılacağı kurumu, uzmanın görevini, görüşme süresini ve ilk görüşmeye çocuğunuzun katılıp katılmayacağını önceden sorabilirsiniz.",
       },
       {
-        question: "Hangi bölgelerden danışan kabul ediyorsunuz?",
+        question: "İlk mesajda hangi bilgileri vermem gerekir?",
         answer:
-          "Başakşehir'in yanı sıra Küçükçekmece, Bahçeşehir, Esenler, Sultangazi ve Arnavutköy çevresinden gelen ailelerle çalışılmaktadır. Randevu planlanırken ulaşım süresi ve çocuğun günlük ritmi birlikte gözden geçirilir.",
-      },
-      {
-        question: "Çalışma saatleriniz nedir?",
-        answer:
-          `${OPENING_HOURS_DISPLAY}. Uygun saat için WhatsApp üzerinden bilgi alabilirsiniz.`,
+          "Görüşmek istediğiniz konuyu genel hatlarıyla belirtebilirsiniz. Çocuğunuzun adı, okulu, sağlık raporları ve özel yazışmalarını ilk mesajda göndermeniz gerekmez.",
       },
     ],
   },

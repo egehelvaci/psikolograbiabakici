@@ -82,12 +82,12 @@ async function auditFile(file) {
   if (/google\.[a-z.]+\/maps|maps\.google\.|"GeoCoordinates"|"streetAddress"|"postalCode"/i.test(html)) {
     fail(route, "Açık konum bilgisi veya harita bağlantısı bulundu");
   }
-  for (const district of ["basaksehir", "eyupsultan"]) {
-    if (route === "/iletisim" && !html.includes(`href="/hizmetler/cocuk-psikologu#${district}"`)) {
-      fail(route, `İlçe bağlantısı eksik: ${district}`);
-    }
-    if (route === "/hizmetler/cocuk-psikologu" && !html.includes(`id="${district}"`)) {
-      fail(route, `İlçe bölümü eksik: ${district}`);
+  if (/id="yorumlar"|id="aile-yorumlari"|id="district"|"openingHoursSpecification"|"areaServed"/.test(html)) {
+    fail(route, "Yayından kaldırılan yorum veya yer bilgisi bulundu");
+  }
+  if (route === "/hizmetler/cocuk-psikologu") {
+    for (const district of ["basaksehir", "eyupsultan"]) {
+      if (!html.includes(`id="${district}"`)) fail(route, `İlçe kaynağı eksik: ${district}`);
     }
   }
 

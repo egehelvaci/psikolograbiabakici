@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import ChildAppointments from "@/components/ChildAppointments";
 import AuthorBox from "@/components/AuthorBox";
 import ContentSections from "@/components/ContentSections";
 import CtaBand from "@/components/CtaBand";
@@ -9,6 +8,7 @@ import EmergencyNotice from "@/components/EmergencyNotice";
 import FaqList from "@/components/FaqList";
 import JsonLd from "@/components/JsonLd";
 import PageIntro from "@/components/PageIntro";
+import ParentResources from "@/components/ParentResources";
 import ProtectedImage from "@/components/ProtectedImage";
 import RelatedLinks from "@/components/RelatedLinks";
 import TrackView from "@/components/TrackView";
@@ -23,7 +23,6 @@ import {
   serviceSchema,
   webPageSchema,
 } from "@/lib/seo";
-import { ADDRESS, OPENING_HOURS_DISPLAY } from "@/lib/site";
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -110,7 +109,6 @@ export default async function ServicePageRoute({ params }: Params) {
         title={service.h1}
         answer={service.answer}
       >
-        {service.slug === "cocuk-psikologu" && <ChildAppointments />}
         <figure className={`service-detail-image service-${service.slug}`}>
           <ProtectedImage src={service.image} alt={service.imageAlt} fill priority sizes="(max-width: 928px) 100vw, 864px" className="object-cover" />
         </figure>
@@ -122,6 +120,7 @@ export default async function ServicePageRoute({ params }: Params) {
       <div className="container mx-auto px-5 lg:px-8 pb-[var(--section-y)]">
         <div className="content-layout">
           <article className="content-main">
+            {service.slug === "cocuk-psikologu" && <ParentResources />}
             <section className="prose-block">
               <h2 className="display-3">Kimler için uygun?</h2>
               <ul className="list-check">
@@ -178,14 +177,6 @@ export default async function ServicePageRoute({ params }: Params) {
                 <div>
                   <dt>Seans düzeni</dt>
                   <dd>{service.sessionFormat}</dd>
-                </div>
-                <div>
-                  <dt>Görüşme yeri ve saatleri</dt>
-                  <dd>
-                    {OPENING_HOURS_DISPLAY}. Tam adres ve ulaşım bilgileri randevu
-                    onaylandığında paylaşılır.{" "}
-                    <Link href="/iletisim">İletişim ve randevu sayfası</Link>
-                  </dd>
                 </div>
               </dl>
             </section>
@@ -253,14 +244,6 @@ export default async function ServicePageRoute({ params }: Params) {
                 <div>
                   <dt>Yaş</dt>
                   <dd>{service.ageGroups.split(".")[0]}.</dd>
-                </div>
-                <div>
-                  <dt>İlçeler</dt>
-                  <dd>{ADDRESS.display}</dd>
-                </div>
-                <div>
-                  <dt>Saatler</dt>
-                  <dd>{OPENING_HOURS_DISPLAY}</dd>
                 </div>
               </dl>
               <Link href="/iletisim" className="btn btn-secondary btn-sm w-full mt-6">

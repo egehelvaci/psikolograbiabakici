@@ -4,7 +4,7 @@ import { CONCERNS } from "@/content/concerns";
 import { LEGAL_DOCUMENTS } from "@/content/legal";
 import { SERVICES } from "@/content/services";
 import { canonicalUrl } from "@/lib/seo";
-import { LAST_REVIEWED } from "@/lib/site";
+import { LAST_REVIEWED, SITE_UPDATED } from "@/lib/site";
 
 /**
  * Site haritası, içerik modelinden otomatik üretilir; yeni bir hizmet, sorun
@@ -16,13 +16,11 @@ import { LAST_REVIEWED } from "@/lib/site";
 export default function sitemap(): MetadataRoute.Sitemap {
   const reviewed = new Date(LAST_REVIEWED);
   // Sayfa içeriği ve bağlantı güncellemesi, klinik inceleme tarihinden bağımsızdır.
-  const updated = new Date("2026-12-22");
-
-  const localUpdate = new Date("2026-12-23");
+  const localUpdate = new Date(SITE_UPDATED);
   const staticPages: MetadataRoute.Sitemap = [
     { url: canonicalUrl("/"), lastModified: localUpdate, changeFrequency: "monthly", priority: 1 },
     { url: canonicalUrl("/hizmetler"), lastModified: localUpdate, changeFrequency: "monthly", priority: 0.9 },
-    { url: canonicalUrl("/hakkimda"), lastModified: updated, changeFrequency: "yearly", priority: 0.8 },
+    { url: canonicalUrl("/hakkimda"), lastModified: localUpdate, changeFrequency: "yearly", priority: 0.8 },
     { url: canonicalUrl("/iletisim"), lastModified: localUpdate, changeFrequency: "yearly", priority: 0.8 },
     { url: canonicalUrl("/sorunlar"), lastModified: reviewed, changeFrequency: "monthly", priority: 0.8 },
     { url: canonicalUrl("/kaynaklar"), lastModified: reviewed, changeFrequency: "monthly", priority: 0.6 },
@@ -34,7 +32,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: canonicalUrl("/kaynaklar/sikca-sorulan-sorular"),
-      lastModified: reviewed,
+      lastModified: localUpdate,
       changeFrequency: "monthly",
       priority: 0.7,
     },
@@ -43,7 +41,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const servicePages: MetadataRoute.Sitemap = SERVICES.map((service) => ({
     url: canonicalUrl(`/hizmetler/${service.slug}`),
     lastModified: new Date(Math.max(
-      (service.slug === "cocuk-psikologu" ? localUpdate : updated).getTime(),
+      localUpdate.getTime(),
       Date.parse(service.reviewed),
     )),
     changeFrequency: "monthly",
@@ -52,7 +50,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const concernPages: MetadataRoute.Sitemap = CONCERNS.map((concern) => ({
     url: canonicalUrl(`/sorunlar/${concern.slug}`),
-    lastModified: new Date(concern.reviewed),
+    lastModified: concern.slug === "okul-reddi" ? localUpdate : new Date(concern.reviewed),
     changeFrequency: "monthly",
     priority: 0.8,
   }));

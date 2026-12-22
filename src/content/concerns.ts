@@ -13,7 +13,7 @@ export const CONCERNS: ConcernPage[] = [
     h1: "Çocuğum Okula Gitmek İstemiyor",
     metaTitle: "Çocuğum Okula Gitmek İstemiyor | Okul Reddi",
     metaDescription:
-      "Okul reddi ve okul fobisinde ne olur, nedenleri nelerdir ve ebeveyn ne yapabilir? Başakşehir'de okul kaygısı için psikolojik destek.",
+      "Okul reddi ve okul fobisinde ne olur, nedenleri nelerdir ve ebeveyn ne yapabilir? Okul kaygısı ve psikolojik destek süreci.",
     summary:
       "Sabah okula gitmeme direnci, karın ağrısı ve ağlama nöbetleriyle kendini gösteren okul reddinin nedenleri ve destek yolları.",
     answer:

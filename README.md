@@ -51,7 +51,7 @@ kendiliğinden oluşur.
 
 ## İşletme bilgilerini değiştirme
 
-Telefon, e-posta, ilçe, çalışma saatleri, sosyal profiller ve analitik
+Telefon, e-posta, sosyal profiller ve analitik
 kimlikleri tek bir dosyada tutulur: `src/lib/site.ts`. Sayfalar, footer,
 iletişim formu ve JSON-LD bu kaynaktan beslenir.
 

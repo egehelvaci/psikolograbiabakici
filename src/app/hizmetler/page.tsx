@@ -14,7 +14,7 @@ import { LAST_REVIEWED } from "@/lib/site";
 const PATH = "/hizmetler";
 const TITLE = "Çocuk ve Ergenlere Psikolojik Destek | Rabia Bakıcı";
 const DESCRIPTION =
-  "Başakşehir ve Eyüpsultan’da oyun terapisi, psikolojik değerlendirme ve ebeveyn danışmanlığı. Çocuğunuzun ihtiyacına göre görüşme süreçlerini inceleyin.";
+  "Çocuk ve ergenler için oyun terapisi, psikolojik değerlendirme ve ebeveyn danışmanlığı. Çocuğunuzun ihtiyacına göre görüşme süreçlerini inceleyin.";
 
 export const metadata: Metadata = buildMetadata({
   title: TITLE,
@@ -61,7 +61,7 @@ export default function ServicesHubPage() {
 
       <PageIntro
         breadcrumbs={BREADCRUMBS}
-        eyebrow="Başakşehir ve Eyüpsultan"
+        eyebrow="Çocuk ve ergen psikolojisi"
         title="Çocuk ve Ergen Psikolojisi Hizmetleri"
         answer="Her hizmet, çocuğun yaşına ve zorlandığı alana göre farklı bir çerçevede yürütülür. Hangisinin uygun olduğundan emin değilseniz, önce yalnızca ebeveyn görüşmesi planlayarak birlikte karar verebiliriz."
       />
