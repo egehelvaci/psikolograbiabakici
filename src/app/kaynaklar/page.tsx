@@ -81,13 +81,25 @@ export default function ResourcesHubPage() {
             <h2 className="title-3 mb-3">Sıkça Sorulan Sorular</h2>
             <p className="flex-1">
               Randevu süreci, hizmet kapsamı, gizlilik, ücretlendirme çerçevesi ve
-              konum hakkında en sık sorulan soruların yanıtları.
+              ilk görüşmeye hazırlık hakkında en sık sorulan soruların yanıtları.
             </p>
             <span className="text-sm font-medium text-primary mt-6">Soruları gör →</span>
           </Link>
         </div>
 
         <div className="mt-[var(--section-y)] flex flex-col gap-14">
+          <section className="max-w-3xl">
+            <h2 className="title-3 mb-3">Çocuk psikoloğu seçerken ne sormalı?</h2>
+            <p>
+              Çocuğunuzun yaş grubuyla deneyim, ebeveynlerin katılımı ve okulla
+              iletişim hakkında ilk görüşmede sorabileceğiniz soruları derledik.
+              Rehberde Başakşehir ve Eyüpsultan’daki rehberlik ve araştırma
+              merkezlerinin ailelere yönelik yayınlarını da bulabilirsiniz.
+            </p>
+            <Link href="/hizmetler/cocuk-psikologu#uzman-secimi" className="index-link mt-3">
+              Çocuk psikoloğu seçimi ve okul rehberliği kaynakları →
+            </Link>
+          </section>
           <RelatedLinks title="Son yazılar" links={latest} />
           <RelatedLinks title="Sık görülen durumlar" links={concernLinks} />
         </div>

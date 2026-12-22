@@ -1,6 +1,6 @@
 export default function ParentResources() {
   return (
-    <section className="prose-block">
+    <section id="uzman-secimi" className="prose-block scroll-mt-32">
       <h2 className="display-3">Başakşehir ve Eyüpsultan’da çocuk psikoloğu seçerken</h2>
       <p>
         İlk telefon görüşmesinde çocuğunuzun yaşını ve hangi konuda bilgi

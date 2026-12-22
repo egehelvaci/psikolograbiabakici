@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import CtaBand from "@/components/CtaBand";
 import EmergencyNotice from "@/components/EmergencyNotice";
 import FaqList from "@/components/FaqList";
@@ -12,7 +13,7 @@ import { LAST_REVIEWED } from "@/lib/site";
 const PATH = "/kaynaklar/sikca-sorulan-sorular";
 const TITLE = "Sıkça Sorulan Sorular | Klinik Psikolog Rabia Bakıcı";
 const DESCRIPTION =
-  "Randevu süreci, hizmet kapsamı, yaş grupları, gizlilik ve konum hakkında ebeveynlerin en sık sorduğu soruların yanıtları.";
+  "Randevu süreci, yaş grupları, gizlilik ve ilk görüşmeye hazırlık hakkında ebeveynlerin en sık sorduğu soruların yanıtları.";
 
 export const metadata: Metadata = buildMetadata({
   title: TITLE,
@@ -46,7 +47,7 @@ export default function FaqPage() {
         breadcrumbs={BREADCRUMBS}
         eyebrow="Sıkça sorulan sorular"
         title="Sıkça Sorulan Sorular"
-        answer="Randevu süreci, hizmet kapsamı, gizlilik ve konum hakkında en sık sorulan sorular. Yanıtını bulamadığınız bir soru varsa WhatsApp üzerinden sorabilirsiniz."
+        answer="İlk görüşmeye kim katılır? Çocuğunuza görüşmeyi nasıl anlatabilirsiniz? Ebeveynlerin hazırlık, gizlilik ve görüşme süreciyle ilgili sorularını yanıtladık."
       >
         <div className="mt-8">
           <AuthorBox reviewed={LAST_REVIEWED} />
@@ -61,6 +62,11 @@ export default function FaqPage() {
                 {group.title}
               </h2>
               <FaqList faqs={group.items} />
+              {group.id === "konum" && (
+                <Link className="index-link mt-4" href="/hizmetler/cocuk-psikologu#uzman-secimi">
+                  Çocuk psikoloğu seçerken sorabileceğiniz dört soru →
+                </Link>
+              )}
             </section>
           ))}
 

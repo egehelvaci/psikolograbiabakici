@@ -70,6 +70,8 @@ const rows = [];
 const auditedRoutes = new Set();
 /** Bir sayfaya, kendisi dışındaki kaç sayfadan bağlantı verildiği. */
 const inboundLinks = new Map();
+const pageIds = new Map();
+const sectionLinks = [];
 
 async function auditFile(file) {
   const route = routeFromFile(file);
@@ -92,8 +94,12 @@ async function auditFile(file) {
   }
 
   /* İç bağlantılar: yetim sayfa kontrolü için toplanır. */
-  for (const [, href] of html.matchAll(/<a\b[^>]*\shref="(\/[^"#?]*)"/g)) {
-    const target = href.length > 1 ? href.replace(/\/$/, "") : "/";
+  pageIds.set(route, new Set([...html.matchAll(/\sid="([^"]+)"/g)].map(match => match[1])));
+  for (const [, href] of html.matchAll(/<a\b[^>]*\shref="([/#][^"]*)"/g)) {
+    const url = new URL(decode(href), SITE_URL + route);
+    if (url.origin !== SITE_URL) continue;
+    const target = url.pathname.replace(/\/$/, "") || "/";
+    if (url.hash) sectionLinks.push({ route, target, id: decodeURIComponent(url.hash.slice(1)) });
     if (target === route) continue;
     if (!inboundLinks.has(target)) inboundLinks.set(target, new Set());
     inboundLinks.get(target).add(route);
@@ -266,6 +272,10 @@ if (!sitemapXml) {
       errors.push(`sitemap: ${route} site haritasında eksik`);
     }
   }
+}
+
+for (const { route, target, id } of sectionLinks) {
+  if (!pageIds.get(target)?.has(id)) fail(route, `Bölüm bağlantısı bozuk: ${target}#${id}`);
 }
 
 /* Yetim sayfa: ana sayfa dışında her sayfaya en az bir iç bağlantı gelmeli. */

@@ -23,7 +23,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: canonicalUrl("/hakkimda"), lastModified: localUpdate, changeFrequency: "yearly", priority: 0.8 },
     { url: canonicalUrl("/iletisim"), lastModified: localUpdate, changeFrequency: "yearly", priority: 0.8 },
     { url: canonicalUrl("/sorunlar"), lastModified: reviewed, changeFrequency: "monthly", priority: 0.8 },
-    { url: canonicalUrl("/kaynaklar"), lastModified: reviewed, changeFrequency: "monthly", priority: 0.6 },
+    { url: canonicalUrl("/kaynaklar"), lastModified: localUpdate, changeFrequency: "monthly", priority: 0.6 },
     {
       url: canonicalUrl("/kaynaklar/makaleler"),
       lastModified: reviewed,
