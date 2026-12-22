@@ -10,15 +10,15 @@ export const SERVICES: ServicePage[] = [
     slug: "cocuk-psikologu",
     image: "/images/atolye-cocuk.webp",
     imageAlt: "Renkli kâğıtları bir araya getiren bir çocuk",
-    navLabel: "Çocuk Psikolojisi",
-    h1: "Başakşehir ve Eyüpsultan’da Çocuk Psikolojisi",
-    metaTitle: "Çocuk Psikoloğu | Başakşehir ve Eyüpsultan | Rabia Bakıcı",
+    navLabel: "Çocuk Psikoloğu",
+    h1: "Başakşehir ve Eyüpsultan’da Çocuk Psikoloğu",
+    metaTitle: "Başakşehir ve Eyüpsultan Çocuk Psikoloğu | Rabia Bakıcı",
     metaDescription:
-      "Başakşehir ve Eyüpsultan’da çocuk psikoloğu görüşmeleri nasıl ilerler? Kaygı, uyum güçlükleri, davranış ve okul sorunlarında destek sürecini inceleyin.",
+      "Klinik Psikolog Rabia Bakıcı ile Başakşehir ve Eyüpsultan’da 2–12 yaş için yüz yüze çocuk psikoloğu görüşmeleri. İlk görüşme, seans süresi ve randevu günleri.",
     summary:
-      "2–12 yaş arası çocuklarda duygusal, davranışsal ve uyum güçlüklerinde çocuk odaklı psikolojik destek.",
+      "Başakşehir ve Eyüpsultan’da 2–12 yaş arası çocuklar için kaygı, öfke, okula uyum ve arkadaşlık sorunları üzerine görüşmeler.",
     answer:
-      "Çocuk psikolojisi desteği, bir çocuğun duygularını, davranışlarını ve ilişkilerini kendi gelişim dönemi içinde değerlendirip; çocuğa ve ebeveyne birlikte çalışan bir destek planı sunmaktır. Amaç çocuğu \"düzeltmek\" değil, zorlandığı alanda ona ve ailesine uygun beceriler kazandırmaktır.",
+      "Klinik Psikolog Rabia Bakıcı, Başakşehir ve Eyüpsultan’da 2–12 yaş arası çocuklarla yüz yüze çalışır. İlk görüşme genellikle ebeveynlerle yapılır. Evde ve okulda gözlemlediklerinizi anlatabilir, çocuğunuzun ilk seansına nasıl hazırlanacağınızı konuşabilirsiniz.",
     suitableFor: [
       "Son dönemde belirgin bir davranış değişikliği fark ettiğiniz çocuklar",
       "Kaygı, korku ya da aşırı endişe belirtileri gösteren çocuklar",
@@ -59,10 +59,10 @@ export const SERVICES: ServicePage[] = [
         ],
       },
       {
-        heading: "Görüşme yerleri ve ulaşım",
+        heading: "İlk görüşme için hangi notları alabilirsiniz?",
         paragraphs: [
-          "Görüşmeler İstanbul’da Başakşehir ve Eyüpsultan’da yapılır. Randevu onaylandığında görüşme yerinin tam adresi, ulaşım ve otopark bilgileri sizinle paylaşılır.",
-          "Çocukla yapılan çalışmada devamlılık önemlidir. Bu nedenle randevu planlanırken ulaşım süresi, okul saatleri ve çocuğun günlük ritmi birlikte gözden geçirilir.",
+          "Örneğin çocuğunuz sabahları okula gitmek istemiyorsa son yaşadığınız bir sabahı düşünün. Evden çıkmadan önce ne oldu? Vedalaşırken çocuğunuz ne söyledi? Öğretmeni günün devamını nasıl anlattı?",
+          "Bir de daha rahat geçen bir sabahı hatırlamaya çalışın. O gün farklı olan küçük bir ayrıntı bile görüşmede konuşmaya değer olabilir. Not tutmak zorunlu değildir.",
         ],
       },
     ],
@@ -145,7 +145,7 @@ export const SERVICES: ServicePage[] = [
     ],
     relatedServices: ["oyun-terapisi", "cocuklarda-kaygi-terapisi", "davranis-problemleri"],
     relatedConcerns: ["okul-reddi", "ofke-nobetleri", "ayrilik-kaygisi"],
-    relatedArticles: ["cocuk-ne-zaman-psikologa-goturulmeli", "ilk-gorusmede-ne-olur"],
+    relatedArticles: ["ilk-gorusmede-ne-olur", "cocugu-terapiye-hazirlamak", "cocuk-ne-zaman-psikologa-goturulmeli", "psikolog-psikiyatrist-pedagog-farki"],
     references: [
       {
         label: "Türk Psikologlar Derneği — Etik Yönetmelik",

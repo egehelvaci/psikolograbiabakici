@@ -29,22 +29,18 @@ export const ADDRESS = {
   display: "Başakşehir · Eyüpsultan, İstanbul",
 } as const;
 
-export const MAPS_SEARCH_URL =
-  "https://www.google.com/maps/search/?api=1&query=Klinik+Psikolog+Rabia+Bak%C4%B1c%C4%B1+Ba%C5%9Fak%C5%9Fehir+%C4%B0stanbul";
-
-/** Google Maps yerleştirmesi anahtar gerektirmeyen arama modunu kullanır. */
-export const MAPS_EMBED_URL =
-  "https://www.google.com/maps?q=Ba%C5%9Fak%C5%9Fehir%2C%20%C4%B0stanbul&z=13&output=embed";
-
-/** Çalışma saatleri: görünür metin ve OpeningHoursSpecification tek kaynaktan. */
 export const OPENING_HOURS = [
-  { location: "Başakşehir", days: ["Tuesday"], opens: "12:00", closes: "19:00" },
-  { location: "Eyüpsultan", days: ["Wednesday", "Thursday", "Friday"], opens: "12:00", closes: "20:00" },
+  { id: "basaksehir", location: "Başakşehir", days: ["Tuesday"], opens: "12:00", closes: "19:00" },
+  { id: "eyupsultan", location: "Eyüpsultan", days: ["Wednesday", "Thursday", "Friday"], opens: "12:00", closes: "20:00" },
 ] as const;
 
 const DAY_NAMES = { Tuesday: "Salı", Wednesday: "Çarşamba", Thursday: "Perşembe", Friday: "Cuma" };
-export const OPENING_HOURS_DISPLAY = OPENING_HOURS.map(({ location, days, opens, closes }) =>
-  `${location}: ${days.map(day => DAY_NAMES[day]).join(", ")} (${opens}–${closes})`
+export const PRACTICE_LOCATIONS = OPENING_HOURS.map(slot => ({
+  ...slot,
+  schedule: `${slot.days.map(day => DAY_NAMES[day]).join(", ")} (${slot.opens}–${slot.closes})`,
+}));
+export const OPENING_HOURS_DISPLAY = PRACTICE_LOCATIONS.map(({ location, schedule }) =>
+  `${location}: ${schedule}`
 ).join(" · ");
 export const PRACTICE_AGE_RANGE = "2–14";
 

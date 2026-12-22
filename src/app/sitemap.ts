@@ -18,11 +18,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Sayfa içeriği ve bağlantı güncellemesi, klinik inceleme tarihinden bağımsızdır.
   const updated = new Date("2026-12-22");
 
+  const localUpdate = new Date("2026-12-23");
   const staticPages: MetadataRoute.Sitemap = [
-    { url: canonicalUrl("/"), lastModified: updated, changeFrequency: "monthly", priority: 1 },
-    { url: canonicalUrl("/hizmetler"), lastModified: updated, changeFrequency: "monthly", priority: 0.9 },
+    { url: canonicalUrl("/"), lastModified: localUpdate, changeFrequency: "monthly", priority: 1 },
+    { url: canonicalUrl("/hizmetler"), lastModified: localUpdate, changeFrequency: "monthly", priority: 0.9 },
     { url: canonicalUrl("/hakkimda"), lastModified: updated, changeFrequency: "yearly", priority: 0.8 },
-    { url: canonicalUrl("/iletisim"), lastModified: updated, changeFrequency: "yearly", priority: 0.8 },
+    { url: canonicalUrl("/iletisim"), lastModified: localUpdate, changeFrequency: "yearly", priority: 0.8 },
     { url: canonicalUrl("/sorunlar"), lastModified: reviewed, changeFrequency: "monthly", priority: 0.8 },
     { url: canonicalUrl("/kaynaklar"), lastModified: reviewed, changeFrequency: "monthly", priority: 0.6 },
     {
@@ -41,7 +42,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const servicePages: MetadataRoute.Sitemap = SERVICES.map((service) => ({
     url: canonicalUrl(`/hizmetler/${service.slug}`),
-    lastModified: new Date(Math.max(updated.getTime(), Date.parse(service.reviewed))),
+    lastModified: new Date(Math.max(
+      (service.slug === "cocuk-psikologu" ? localUpdate : updated).getTime(),
+      Date.parse(service.reviewed),
+    )),
     changeFrequency: "monthly",
     priority: 0.9,
   }));

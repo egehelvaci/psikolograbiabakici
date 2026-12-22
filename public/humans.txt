@@ -6,18 +6,18 @@
     Contact: psikolograbiabakici [at] gmail.com
     Instagram: @psikolograbiabakici
     LinkedIn: /in/rabia-bakıcı-897664276
-    Location: İstanbul, Başakşehir, Turkey
+    Service areas: Başakşehir, Eyüpsultan, İstanbul
 
 # SITE
-    Last update: 2025/01/15
-    Language: Turkish / English
+    Last update: 2026/12/23
+    Language: Turkish
     Doctype: HTML5
     IDE: Cursor, VS Code
     
 # TECHNOLOGY
     Framework: Next.js 15
     Styling: Tailwind CSS
-    Font: Baloo 2, Bubblegum Sans
+    Font: Geist, Fraunces, Barlow Condensed
     Hosting: Vercel
     Analytics: Google Analytics
     

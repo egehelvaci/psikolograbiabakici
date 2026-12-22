@@ -78,6 +78,19 @@ async function auditFile(file) {
   const html = await readFile(file, "utf8");
   auditedRoutes.add(route);
 
+  // İlçe bilgisi yayımlanabilir, açık adres ve harita yayımlanmaz.
+  if (/google\.[a-z.]+\/maps|maps\.google\.|"GeoCoordinates"|"streetAddress"|"postalCode"/i.test(html)) {
+    fail(route, "Açık konum bilgisi veya harita bağlantısı bulundu");
+  }
+  for (const district of ["basaksehir", "eyupsultan"]) {
+    if (route === "/iletisim" && !html.includes(`href="/hizmetler/cocuk-psikologu#${district}"`)) {
+      fail(route, `İlçe bağlantısı eksik: ${district}`);
+    }
+    if (route === "/hizmetler/cocuk-psikologu" && !html.includes(`id="${district}"`)) {
+      fail(route, `İlçe bölümü eksik: ${district}`);
+    }
+  }
+
   /* İç bağlantılar: yetim sayfa kontrolü için toplanır. */
   for (const [, href] of html.matchAll(/<a\b[^>]*\shref="(\/[^"#?]*)"/g)) {
     const target = href.length > 1 ? href.replace(/\/$/, "") : "/";

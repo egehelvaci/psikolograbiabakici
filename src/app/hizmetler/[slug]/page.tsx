@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import ChildAppointments from "@/components/ChildAppointments";
 import AuthorBox from "@/components/AuthorBox";
 import ContentSections from "@/components/ContentSections";
 import CtaBand from "@/components/CtaBand";
@@ -109,8 +110,9 @@ export default async function ServicePageRoute({ params }: Params) {
         title={service.h1}
         answer={service.answer}
       >
+        {service.slug === "cocuk-psikologu" && <ChildAppointments />}
         <figure className={`service-detail-image service-${service.slug}`}>
-          <ProtectedImage src={service.image} alt={service.imageAlt} fill priority sizes="(max-width: 767px) 100vw, 720px" className="object-cover" />
+          <ProtectedImage src={service.image} alt={service.imageAlt} fill priority sizes="(max-width: 928px) 100vw, 864px" className="object-cover" />
         </figure>
         <div className="mt-8">
           <AuthorBox reviewed={service.reviewed} />
@@ -182,7 +184,7 @@ export default async function ServicePageRoute({ params }: Params) {
                   <dd>
                     {OPENING_HOURS_DISPLAY}. Tam adres ve ulaşım bilgileri randevu
                     onaylandığında paylaşılır.{" "}
-                    <Link href="/iletisim">İletişim ve konum sayfası</Link>
+                    <Link href="/iletisim">İletişim ve randevu sayfası</Link>
                   </dd>
                 </div>
               </dl>
@@ -253,7 +255,7 @@ export default async function ServicePageRoute({ params }: Params) {
                   <dd>{service.ageGroups.split(".")[0]}.</dd>
                 </div>
                 <div>
-                  <dt>Konum</dt>
+                  <dt>İlçeler</dt>
                   <dd>{ADDRESS.display}</dd>
                 </div>
                 <div>

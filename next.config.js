@@ -84,6 +84,8 @@ const nextConfig = {
 
       // Hizmet adlarının kök dizinde aranması durumunda doğru sayfaya taşır.
       { source: '/oyun-terapisi', destination: '/hizmetler/oyun-terapisi', permanent: true },
+      { source: '/cocuk-psikologu/basaksehir', destination: '/hizmetler/cocuk-psikologu', permanent: true },
+      { source: '/cocuk-psikologu/eyupsultan', destination: '/hizmetler/cocuk-psikologu', permanent: true },
       { source: '/cocuk-psikologu', destination: '/hizmetler/cocuk-psikologu', permanent: true },
       { source: '/ergen-psikologu', destination: '/hizmetler/ergen-psikologu', permanent: true },
       {

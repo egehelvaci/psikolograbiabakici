@@ -14,7 +14,6 @@ export type AnalyticsEvent =
   | "click_whatsapp"
   | "click_phone"
   | "click_email"
-  | "click_directions"
   | "view_service"
   | "select_service"
   | "faq_open"

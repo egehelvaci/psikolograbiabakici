@@ -40,7 +40,7 @@ export default function PracticeIndex({ fields }: { fields: Field[] }) {
           <p><strong>{active.navLabel}</strong><span>{active.summary}</span></p>
           <TrackedInternalLink className="index-link" href={`/hizmetler/${active.slug}`} event="select_service"
             eventParams={{ page_type: "home", service_name: active.slug, cta_location: "home_services" }}>
-            Hizmeti incele <ArrowRight size={17} aria-hidden="true" />
+            {active.slug === "cocuk-psikologu" ? "Çocuk psikoloğu görüşmeleri" : "Hizmeti incele"} <ArrowRight size={17} aria-hidden="true" />
           </TrackedInternalLink>
         </div>
       </div>

@@ -36,7 +36,7 @@ Site [http://localhost:3000](http://localhost:3000) adresinde çalışır.
 ```
 src/
   app/          Sayfalar ve rotalar (App Router), sitemap.ts, robots.ts
-  components/   Paylaşılan bileşenler (header, footer, form, CTA, SSS, harita)
+  components/   Paylaşılan bileşenler (header, footer, form, CTA, SSS)
   content/      İçerik modeli: hizmetler, sorunlar, yazılar, SSS, yasal metinler
   lib/          site.ts (işletme bilgileri), seo.ts (metadata + JSON-LD), analytics.ts
 scripts/

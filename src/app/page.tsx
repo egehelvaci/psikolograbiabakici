@@ -63,7 +63,7 @@ const PROCESS = [
   },
 ];
 
-const fieldSlugs = ["oyun-terapisi", "cocuk-psikologu", "ergen-psikologu", "aile-ve-ebeveyn-danismanligi"];
+const fieldSlugs = ["cocuk-psikologu", "oyun-terapisi", "ergen-psikologu", "aile-ve-ebeveyn-danismanligi"];
 const fields = fieldSlugs.flatMap((slug) => {
   const service = SERVICES.find((item) => item.slug === slug);
   return service ? [{ slug, navLabel: service.navLabel, summary: service.summary, photo: service.image, photoAlt: service.imageAlt }] : [];
@@ -230,7 +230,7 @@ export default function Home() {
             <p>{OPENING_HOURS_DISPLAY}</p>
             <TrackedLink href={`tel:${PHONE}`} event="click_phone" eventParams={{ cta_location: "home_contact" }}>{PHONE_DISPLAY}</TrackedLink>
             <TrackedLink href={`mailto:${EMAIL}`} event="click_email" eventParams={{ cta_location: "home_contact" }}>{EMAIL}</TrackedLink>
-            <Link href="/iletisim" className="index-link">İletişim formu ve ulaşım <ArrowRight size={16} aria-hidden="true" /></Link>
+            <Link href="/iletisim" className="index-link">İletişim ve randevu formu <ArrowRight size={16} aria-hidden="true" /></Link>
           </div>
         </div>
       </section>

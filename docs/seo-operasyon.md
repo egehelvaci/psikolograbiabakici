@@ -137,7 +137,6 @@ serbest metin mesaj içeriği ve sağlıkla ilgili ayrıntılar gönderilmez.
 | `click_whatsapp` | Randevu amaçlı olmayan WhatsApp bağlantıları |
 | `click_phone` | `tel:` bağlantıları |
 | `click_email` | `mailto:` bağlantıları |
-| `click_directions` | Harita yükleme ve yol tarifi bağlantısı |
 | `view_service` | Hizmet detay sayfasının görüntülenmesi |
 | `select_service` | Hizmet kartına tıklanması (ana sayfa ve hizmetler hub'ı) |
 | `faq_open` | SSS başlığının açılması |

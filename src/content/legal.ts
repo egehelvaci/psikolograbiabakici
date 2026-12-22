@@ -12,7 +12,7 @@ export type LegalDocument = {
   updated: string;
 };
 
-const UPDATED = "2026-08-03";
+const UPDATED = "2026-12-23";
 
 /**
  * Yasal metinler.
@@ -89,7 +89,6 @@ export const LEGAL_DOCUMENTS: LegalDocument[] = [
         bullets: [
           "Barındırma ve içerik dağıtımı sağlayıcısı — teknik erişim kayıtları.",
           "Google (gtag.js) — ölçümleme ve reklam etiketi; yalnızca kişisel olmayan olay üst verisi iletilir.",
-          "Google Maps — harita yalnızca sizin tıklamanızla yüklenir; yüklendiğinde Google tarafından çerez yerleştirilebilir.",
           "WhatsApp (Meta) — mesajlaşma yoluyla iletişim kurduğunuzda.",
         ],
       },
@@ -147,12 +146,6 @@ export const LEGAL_DOCUMENTS: LegalDocument[] = [
         bullets: [
           "_ga ve _ga_* — Google Analytics tarafından ziyaretçi ayrımı için kullanılır.",
           "_gcl_* — Google Ads dönüşüm ölçümü için kullanılır.",
-        ],
-      },
-      {
-        heading: "Tıklamayla yüklenen içerik",
-        paragraphs: [
-          "İletişim sayfasındaki harita, sayfa açılışında otomatik olarak yüklenmez. Haritayı görüntülemek için düğmeye bastığınızda Google Maps içeriği devreye girer ve Google tarafından çerez yerleştirilebilir. Bu tercih sizde kalır.",
         ],
       },
       {
@@ -243,7 +236,7 @@ export const LEGAL_DOCUMENTS: LegalDocument[] = [
         ],
       },
     ],
-    updated: UPDATED,
+    updated: "2026-08-03",
   },
 
   {
@@ -269,7 +262,6 @@ export const LEGAL_DOCUMENTS: LegalDocument[] = [
           "Otomatik oynatılan ses veya video kullanılmaz.",
           "Hareket azaltma tercihi (prefers-reduced-motion) desteklenir; kayan yorum şeridi bu tercihte durur.",
           "Sayfa dili Türkçe olarak beyan edilir.",
-          "Harita ve benzeri gömülü içerik yalnızca kullanıcı isteğiyle yüklenir.",
         ],
       },
       {
@@ -278,7 +270,6 @@ export const LEGAL_DOCUMENTS: LegalDocument[] = [
           "Site sürekli geliştirilmektedir ve bazı sınırlar hâlâ mevcuttur:",
         ],
         bullets: [
-          "Kullanıcı isteğiyle yüklenen Google Maps çerçevesi üçüncü taraf içeriğidir; erişilebilirliği Google tarafından belirlenir.",
           "Görsellerin kopyalanmasını sınırlamak için uygulanan koruma, bazı tarayıcı eklentilerinin görsel işleme davranışını etkileyebilir.",
           "Yorum şeridi, hareket azaltma tercihi kapalıysa otomatik olarak kayar; şeridin üzerine gelindiğinde ya da klavye odağı içine girdiğinde durur.",
         ],

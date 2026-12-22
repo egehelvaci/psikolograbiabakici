@@ -268,6 +268,7 @@ export function serviceSchema({
     name,
     description,
     serviceType: name,
+    mainEntityOfPage: { "@id": `${canonicalUrl(path)}#webpage` },
     url: canonicalUrl(path),
     provider: { "@id": ORGANIZATION_ID },
     areaServed: serviceAreas,

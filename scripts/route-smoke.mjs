@@ -6,6 +6,9 @@ const base = process.argv[2] ?? "http://localhost:3000";
 
 const expectations = [
   { path: "/", status: 200 },
+  { path: "/hizmetler/cocuk-psikologu", status: 200 },
+  { path: "/cocuk-psikologu/basaksehir", status: 308, location: "/hizmetler/cocuk-psikologu" },
+  { path: "/cocuk-psikologu/eyupsultan", status: 308, location: "/hizmetler/cocuk-psikologu" },
   { path: "/hizmetler", status: 200 },
   { path: "/hizmetler/oyun-terapisi", status: 200 },
   { path: "/sorunlar", status: 200 },

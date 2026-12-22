@@ -21,12 +21,12 @@ export default function HomeHero() {
       <div className="hero-shade" />
       <div className="container atelier-hero-inner">
         <div className="hero-statement">
-          <p className="edition-label"><span aria-hidden="true" />Çocuk ve ergen psikolojisi</p>
+          <p className="edition-label"><span aria-hidden="true" />Çocuk ve ergen psikoloğu</p>
           <h1 id="hero-baslik">
             <motion.span className="headline-line" style={reduced ? undefined : { x: firstLine }}><motion.span initial={false} animate={reduced ? undefined : { y: ["65%", "0%"] }} transition={{ duration: .8, ease: [.16, 1, .3, 1] }}>Büyümeye</motion.span></motion.span>
             <motion.span className="headline-line" style={reduced ? undefined : { x: secondLine }}><motion.em initial={false} animate={reduced ? undefined : { y: ["70%", "0%"] }} transition={{ duration: .92, ease: [.16, 1, .3, 1] }}>alan açmak.</motion.em></motion.span>
           </h1>
-          <p className="hero-lede">Ben Klinik Psikolog Rabia Bakıcı. {PRACTICE_AGE_RANGE} yaş arası çocuk ve ergenlerin duygularını ifade etmelerine oyun, gözlem ve ebeveyn görüşmeleriyle eşlik ediyorum.</p>
+          <p className="hero-lede">Ben Klinik Psikolog Rabia Bakıcı. Başakşehir ve Eyüpsultan’da {PRACTICE_AGE_RANGE} yaş arası çocuk ve ergenlerle çalışıyorum. Görüşmelerde oyuna ve ebeveynlerin gözlemlerine yer veriyorum.</p>
           <div className="hero-links">
             <TrackedLink className="atelier-action" href={whatsappLink(APPOINTMENT_MESSAGE)} target="_blank" rel="noopener noreferrer"
               event="generate_lead" eventParams={{ method: "whatsapp", cta_location: "hero" }}>Randevu talep et <ArrowUpRight size={17} aria-hidden="true" /></TrackedLink>

@@ -65,7 +65,7 @@ export default function CtaBand({
               {PHONE_DISPLAY}
             </TrackedLink>
             <Link href="/iletisim" className="nav-link text-sm mt-1">
-              İletişim ve konum bilgileri
+              İletişim ve randevu bilgileri
             </Link>
           </div>
         </div>
