@@ -203,14 +203,6 @@ export const LEGAL_DOCUMENTS: LegalDocument[] = [
         paragraphs: [EMERGENCY.notice],
       },
       {
-        heading: "Danışan geri bildirimleri",
-        paragraphs: [
-          "Sitede yer alan aile geri bildirimleri, ailelerin yazılı izniyle ve kimlik bilgileri baş harflere indirilerek yayımlanır. Metinler anlamı değiştirmeyecek biçimde yalnızca kısaltılır.",
-          "Bu ifadeler birinci taraf geri bildirimlerdir; doğrulanmış platform yorumu niteliği taşımaz ve her ailede benzer bir sonuç elde edileceğine dair bir vaat oluşturmaz. Bu nedenle sitede puan ya da yorum işaretlemesi (aggregateRating, Review) kullanılmamaktadır.",
-          "Bir ailenin izni geri çekildiğinde ilgili geri bildirim gecikmeksizin siteden kaldırılır.",
-        ],
-      },
-      {
         heading: "Fikri mülkiyet",
         paragraphs: [
           "Sitedeki metinler, görseller ve tasarım öğeleri üzerindeki haklar aksi belirtilmedikçe site sahibine aittir. İçerikler kaynak gösterilerek alıntılanabilir; bütünüyle kopyalanması, ticari amaçla çoğaltılması ya da izinsiz yayımlanması uygun değildir.",
@@ -236,7 +228,7 @@ export const LEGAL_DOCUMENTS: LegalDocument[] = [
         ],
       },
     ],
-    updated: "2026-08-03",
+    updated: UPDATED,
   },
 
   {
@@ -260,7 +252,7 @@ export const LEGAL_DOCUMENTS: LegalDocument[] = [
           "Sayfa yüzde 200 yakınlaştırmada içerik kaybı olmadan kullanılabilir.",
           "Görsellere bağlama uygun alternatif metin yazılır; dekoratif görseller boş alternatif metinle işaretlenir.",
           "Otomatik oynatılan ses veya video kullanılmaz.",
-          "Hareket azaltma tercihi (prefers-reduced-motion) desteklenir; kayan yorum şeridi bu tercihte durur.",
+          "Hareket azaltma tercihi (prefers-reduced-motion) desteklenir.",
           "Sayfa dili Türkçe olarak beyan edilir.",
         ],
       },
@@ -271,7 +263,6 @@ export const LEGAL_DOCUMENTS: LegalDocument[] = [
         ],
         bullets: [
           "Görsellerin kopyalanmasını sınırlamak için uygulanan koruma, bazı tarayıcı eklentilerinin görsel işleme davranışını etkileyebilir.",
-          "Yorum şeridi, hareket azaltma tercihi kapalıysa otomatik olarak kayar; şeridin üzerine gelindiğinde ya da klavye odağı içine girdiğinde durur.",
         ],
       },
       {

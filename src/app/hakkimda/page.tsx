@@ -74,7 +74,7 @@ const ETHICS = [
   "Adli süreçler ve velayet davaları için rapor ya da görüş düzenlenmez.",
   "Uzmanlık alanı dışındaki başvurularda uygun bir uzmana yönlendirme yapılır.",
   "Bir çocuğun güvenliğini tehdit eden durumlarda yasal bildirim yükümlülükleri uygulanır.",
-  "Danışan geri bildirimleri yalnızca yazılı izinle ve anonimleştirilerek paylaşılır.",
+  "Danışan yorumları bu sitede yayımlanmaz.",
 ];
 
 export default function AboutPage() {

@@ -82,7 +82,7 @@ async function auditFile(file) {
   if (/google\.[a-z.]+\/maps|maps\.google\.|"GeoCoordinates"|"streetAddress"|"postalCode"/i.test(html)) {
     fail(route, "Açık konum bilgisi veya harita bağlantısı bulundu");
   }
-  if (/id="yorumlar"|id="aile-yorumlari"|id="district"|"openingHoursSpecification"|"areaServed"/.test(html)) {
+  if (/id="yorumlar"|id="aile-yorumlari"|Sitede yer alan aile geri bildirimleri|yorum şeridi|Yorum şeridi|id="district"|"openingHoursSpecification"|"areaServed"/.test(html)) {
     fail(route, "Yayından kaldırılan yorum veya yer bilgisi bulundu");
   }
   if (route === "/hizmetler/cocuk-psikologu") {
